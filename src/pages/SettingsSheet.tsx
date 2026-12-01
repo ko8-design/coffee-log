@@ -3,6 +3,7 @@ import { Field, Notice, Sheet } from '../components/ui';
 import { clearAiKey, loadAiKey, saveAiKey } from '../ai/recognize';
 import { useStore } from '../data/store';
 import { APP_VERSION, serializeData } from '../data/storage';
+import { formatBytes } from '../lib/photo';
 
 export default function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { data, importData, clearAll } = useStore();
@@ -11,6 +12,8 @@ export default function SettingsSheet({ open, onClose }: { open: boolean; onClos
   const [error, setError] = useState<string | null>(null);
   const [aiKey, setAiKey] = useState(() => loadAiKey());
   const [keyDraft, setKeyDraft] = useState(() => loadAiKey());
+  const photoBeans = data.beans.filter((bean) => bean.photo !== '');
+  const photoBytes = photoBeans.reduce((sum, bean) => sum + bean.photo.length * 0.75, 0);
 
   const saveKey = () => {
     const key = keyDraft.trim();
@@ -79,7 +82,10 @@ export default function SettingsSheet({ open, onClose }: { open: boolean; onClos
           <span>{data.beans.length} 支豆子</span>
           <span>{data.records.length} 条冲煮记录</span>
           <span>{data.equipment.length} 件器材</span>
+          <span>{photoBeans.length} 支豆子有照片</span>
+          {photoBeans.length > 0 ? <span>照片共约 {formatBytes(photoBytes)}</span> : null}
         </div>
+        <p className="muted">豆子照片会包含在 JSON 备份里，并占用浏览器存储空间。</p>
       </div>
 
       {message ? <Notice>{message}</Notice> : null}

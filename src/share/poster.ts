@@ -51,6 +51,7 @@ export interface PosterBean {
   process: string;
   roastLevel: RoastLevel;
   status: BeanStatus;
+  photo?: string;
 }
 
 export interface PosterStat {
@@ -320,7 +321,7 @@ export async function drawPoster(canvas: HTMLCanvasElement, payload: PosterPaylo
   if (!ctx) return;
 
   const [artImage, beanImage] = await Promise.all([
-    loadPhoto('/photos/poster-art.jpg'),
+    loadPhoto(payload.bean.photo || '/photos/poster-art.jpg'),
     loadPhoto(beanPhoto(payload.bean.roastLevel)),
   ]);
   const hero = artImage ?? beanImage;

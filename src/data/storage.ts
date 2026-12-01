@@ -72,7 +72,11 @@ function asNullableString(value: unknown): string | null {
 
 function normalizeBean(value: unknown): unknown {
   if (!isRecord(value)) return value;
-  return { ...value, weightG: asNullableNumber(value.weightG) };
+  return {
+    ...value,
+    weightG: asNullableNumber(value.weightG),
+    photo: typeof value.photo === 'string' && value.photo.startsWith('data:image/') ? value.photo : '',
+  };
 }
 
 function normalizeEquipment(value: unknown): unknown {

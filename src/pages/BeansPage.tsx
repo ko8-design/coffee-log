@@ -124,7 +124,11 @@ export default function BeansPage() {
             return (
               <Link to={`/beans/${bean.id}`} className="card bean-card" key={bean.id}>
                 <div className="bean-thumb">
-                  <Photo src={beanPhoto(bean.roastLevel)} alt={`${bean.roastLevel}烘焙咖啡豆`} className="thumb-photo" />
+                  <Photo
+                    src={bean.photo || beanPhoto(bean.roastLevel)}
+                    alt={bean.photo ? `${bean.name} 的照片` : `${bean.roastLevel}烘焙咖啡豆`}
+                    className="thumb-photo"
+                  />
                   <span className="thumb-roast">{bean.roastLevel}</span>
                 </div>
 

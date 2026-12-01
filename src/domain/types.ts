@@ -29,6 +29,8 @@ export interface Bean {
   weightG: number | null;
   status: BeanStatus;
   notes: string;
+  /** JPEG data URL (`data:image/jpeg;base64,…`), '' when the bean has no photo. */
+  photo: string;
   createdAt: string;
   updatedAt: string;
 }

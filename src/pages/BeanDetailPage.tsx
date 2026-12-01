@@ -54,8 +54,8 @@ export default function BeanDetailPage() {
       <section className="card info-card">
         <div className="bean-hero">
           <Photo
-            src={beanPhoto(bean.roastLevel)}
-            alt={`${bean.roastLevel}烘焙咖啡豆`}
+            src={bean.photo || beanPhoto(bean.roastLevel)}
+            alt={bean.photo ? `${bean.name} 的照片` : `${bean.roastLevel}烘焙咖啡豆`}
             className="bean-hero-photo"
             loading="eager"
           />

@@ -32,6 +32,7 @@ function bean(partial: Partial<Bean> & { id: string }): Bean {
     weightG: null,
     status: '养豆中',
     notes: '',
+    photo: '',
     createdAt: '2026-01-01T00:00:00.000Z',
     updatedAt: '2026-01-01T00:00:00.000Z',
     ...partial,

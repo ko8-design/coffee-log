@@ -10,6 +10,7 @@ import {
 } from '../ai/recognize';
 import { useStore } from '../data/store';
 import { todayISO } from '../domain/format';
+import { compressPhoto, formatBytes } from '../lib/photo';
 import {
   BEAN_STATUSES,
   ROAST_LEVELS,
@@ -34,6 +35,7 @@ interface BeanFormState {
   weight: string;
   status: BeanStatus;
   notes: string;
+  photo: string;
 }
 
 function emptyForm(): BeanFormState {
@@ -52,6 +54,7 @@ function emptyForm(): BeanFormState {
     weight: '',
     status: '养豆中',
     notes: '',
+    photo: '',
   };
 }
 
@@ -71,6 +74,7 @@ function toForm(bean: Bean): BeanFormState {
     weight: bean.weightG === null ? '' : String(bean.weightG),
     status: bean.status,
     notes: bean.notes,
+    photo: bean.photo,
   };
 }
 
@@ -101,11 +105,14 @@ export default function BeanFormPage() {
   const [form, setForm] = useState<BeanFormState>(() => (existing ? toForm(existing) : emptyForm()));
   const [error, setError] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const beanPhotoInputRef = useRef<HTMLInputElement>(null);
   const [aiKey, setAiKey] = useState(() => loadAiKey());
   const [keyDraft, setKeyDraft] = useState('');
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoUrl, setPhotoUrl] = useState('');
   const [recognizing, setRecognizing] = useState(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoError, setPhotoError] = useState(false);
   const [status, setStatus] = useState<RecognizeStatus | null>(null);
   const [roastTouched, setRoastTouched] = useState(false);
   const formRef = useRef(form);
@@ -190,6 +197,27 @@ export default function BeanFormPage() {
     setStatus(null);
   };
 
+  const handleBeanPhotoFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setPhotoBusy(true);
+    setPhotoError(false);
+    try {
+      const dataUrl = await compressPhoto(file);
+      set('photo', dataUrl);
+    } catch {
+      setPhotoError(true);
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
+
+  const clearBeanPhoto = () => {
+    set('photo', '');
+    setPhotoError(false);
+  };
+
   const saveKey = () => {
     const key = keyDraft.trim();
     if (key === '') return;
@@ -220,6 +248,7 @@ export default function BeanFormPage() {
       weightG: optionalNumber(form.weight),
       status: form.status,
       notes: form.notes.trim(),
+      photo: form.photo,
     };
 
     if (existing) {
@@ -289,6 +318,38 @@ export default function BeanFormPage() {
             </div>
           ) : null}
           {status ? <Notice tone={status.tone}>{status.text}</Notice> : null}
+        </section>
+
+        <section className="card form-section">
+          <h2>豆子照片</h2>
+          <p className="field-hint">自动压缩到约 80 KB，保存在本机</p>
+          <input
+            ref={beanPhotoInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden-input"
+            onChange={(event) => void handleBeanPhotoFile(event)}
+          />
+          <div className="recognize-row">
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={photoBusy}
+              onClick={() => beanPhotoInputRef.current?.click()}
+            >
+              {photoBusy ? '压缩中…' : '拍照 / 选图'}
+            </button>
+            {form.photo ? <img className="bean-photo-preview" src={form.photo} alt="豆子照片预览" /> : null}
+            {form.photo ? (
+              <span className="bean-photo-size">{formatBytes(form.photo.length * 0.75)}</span>
+            ) : null}
+            {form.photo ? (
+              <button type="button" className="btn btn-ghost" disabled={photoBusy} onClick={clearBeanPhoto}>
+                删除照片
+              </button>
+            ) : null}
+          </div>
+          {photoError ? <Notice tone="error">照片处理失败，请换一张试试。</Notice> : null}
         </section>
 
         <section className="card form-section">

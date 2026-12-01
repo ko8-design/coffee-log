@@ -20,6 +20,7 @@ const bean: Bean = {
   weightG: 200,
   status: '养豆中',
   notes: '',
+  photo: '',
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
 };
@@ -105,12 +106,24 @@ describe('parseImport', () => {
     const result = parseImport(JSON.stringify({ beans: [broken], records: [], equipment: [] }));
     expect(result.ok).toBe(false);
   });
+
+  it('defaults a missing or invalid bean photo to empty', () => {
+    const noPhoto: Record<string, unknown> = { ...bean };
+    delete noPhoto.photo;
+    const badPhoto = { ...bean, photo: 123 };
+    const result = parseImport(JSON.stringify({ beans: [noPhoto, badPhoto], records: [], equipment: [] }));
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.beans[0].photo).toBe('');
+    expect(result.value.beans[1].photo).toBe('');
+  });
 });
 
 describe('legacy data', () => {
   it('migrates beans, equipment, and records from the previous shape', () => {
     const legacyBean: Record<string, unknown> = { ...bean };
     delete legacyBean.weightG;
+    delete legacyBean.photo;
 
     const legacyEquipment: Record<string, unknown> = {
       ...equipment,
@@ -137,6 +150,7 @@ describe('legacy data', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.value.beans[0].weightG).toBeNull();
+    expect(result.value.beans[0].photo).toBe('');
     expect(result.value.equipment[0].category).toBe('滤杯');
     expect(result.value.records[0].dripperId).toBe('equip-legacy');
     expect(result.value.records[0].filterPaperId).toBeNull();
