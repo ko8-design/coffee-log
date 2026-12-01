@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { EmptyState, Field, MiniBars, PageHeader, TrendMark } from '../components/ui';
 import { CountryFlag } from '../components/flags';
 import { Score } from '../components/Score';
-import { beanPhoto, Photo } from '../components/photos';
+import { BeanImage } from '../components/BeanImage';
 import { useStore } from '../data/store';
 import {
   ALTITUDE_BANDS,
@@ -285,11 +285,7 @@ export default function ScorePage() {
             <Link to={`/beans/${bean.id}`} className="card score-card" key={bean.id}>
               <div className="score-card-head">
                 <div className="score-card-id">
-                  <Photo
-                    src={beanPhoto(bean.roastLevel)}
-                    alt={`${bean.roastLevel}烘焙咖啡豆`}
-                    className="thumb-photo"
-                  />
+                  <BeanImage bean={bean} className="thumb-photo" />
                   <div>
                     <h2>{bean.name}</h2>
                     <p className="bean-origin">

@@ -3,7 +3,8 @@ import { EmptyState, PageHeader, StatusBadge, TrendMark } from '../components/ui
 import { BeanShareButton } from '../components/ShareButtons';
 import { CountryFlag } from '../components/flags';
 import { Score } from '../components/Score';
-import { beanPhoto, PHOTOS, Photo } from '../components/photos';
+import { PHOTOS, Photo } from '../components/photos';
+import { BeanImage } from '../components/BeanImage';
 import { useStore } from '../data/store';
 import { sortRecordsNewestFirst } from '../domain/filters';
 import { formatDate, formatFullDate, formatScore, paramSummary, restDays, todayISO } from '../domain/format';
@@ -53,12 +54,7 @@ export default function BeanDetailPage() {
 
       <section className="card info-card">
         <div className="bean-hero">
-          <Photo
-            src={bean.photo || beanPhoto(bean.roastLevel)}
-            alt={bean.photo ? `${bean.name} 的照片` : `${bean.roastLevel}烘焙咖啡豆`}
-            className="bean-hero-photo"
-            loading="eager"
-          />
+          <BeanImage bean={bean} className="bean-hero-photo" loading="eager" />
           <div className="bean-hero-main">
             <p className="bean-hero-origin">
               <CountryFlag country={bean.country} />

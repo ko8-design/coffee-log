@@ -739,6 +739,15 @@ button {
   object-fit: cover;
 }
 
+/* 没有包装照片时：等比例国旗，四周留白，避免被裁切 */
+.bean-flag {
+  object-fit: contain;
+  padding: 10%;
+  background:
+    radial-gradient(120% 120% at 50% 26%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0) 62%),
+    linear-gradient(165deg, #f8f9fc, #e7ecf3);
+}
+
 .bean-thumb::after {
   content: '';
   position: absolute;

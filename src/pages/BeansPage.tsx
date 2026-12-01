@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { EmptyState, PageHeader, Segmented, StatusBadge } from '../components/ui';
 import { CountryFlag, countryKey } from '../components/flags';
 import { OriginMap } from '../components/OriginMap';
-import { PHOTOS, Photo, beanPhoto } from '../components/photos';
+import { PHOTOS, Photo } from '../components/photos';
+import { BeanImage } from '../components/BeanImage';
 import { useStore } from '../data/store';
 import { restDays, todayISO } from '../domain/format';
 import { BEAN_STATUSES, type BeanStatus } from '../domain/types';
@@ -124,11 +125,7 @@ export default function BeansPage() {
             return (
               <Link to={`/beans/${bean.id}`} className="card bean-card" key={bean.id}>
                 <div className="bean-thumb">
-                  <Photo
-                    src={bean.photo || beanPhoto(bean.roastLevel)}
-                    alt={bean.photo ? `${bean.name} 的照片` : `${bean.roastLevel}烘焙咖啡豆`}
-                    className="thumb-photo"
-                  />
+                  <BeanImage bean={bean} className="thumb-photo" />
                   <span className="thumb-roast">{bean.roastLevel}</span>
                 </div>
 
