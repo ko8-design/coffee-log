@@ -1,5 +1,6 @@
 import { useRef, useState, type ChangeEvent } from 'react';
-import { Notice, Sheet } from '../components/ui';
+import { Field, Notice, Sheet } from '../components/ui';
+import { clearAiKey, loadAiKey, saveAiKey } from '../ai/recognize';
 import { useStore } from '../data/store';
 import { APP_VERSION, serializeData } from '../data/storage';
 
@@ -8,6 +9,25 @@ export default function SettingsSheet({ open, onClose }: { open: boolean; onClos
   const fileRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [aiKey, setAiKey] = useState(() => loadAiKey());
+  const [keyDraft, setKeyDraft] = useState(() => loadAiKey());
+
+  const saveKey = () => {
+    const key = keyDraft.trim();
+    if (key === '') return;
+    saveAiKey(key);
+    setAiKey(key);
+    setError(null);
+    setMessage('已保存识别 Key。');
+  };
+
+  const clearKey = () => {
+    clearAiKey();
+    setAiKey('');
+    setKeyDraft('');
+    setError(null);
+    setMessage('已清除识别 Key。');
+  };
 
   const download = () => {
     const blob = new Blob([serializeData(data)], { type: 'application/json' });
@@ -64,6 +84,31 @@ export default function SettingsSheet({ open, onClose }: { open: boolean; onClos
 
       {message ? <Notice>{message}</Notice> : null}
       {error ? <Notice tone="error">{error}</Notice> : null}
+
+      <div className="settings-block">
+        <Field label="识别 Key">
+          <input
+            className="input"
+            type="password"
+            name="aiKey"
+            value={keyDraft}
+            onChange={(event) => setKeyDraft(event.target.value)}
+            placeholder={aiKey === '' ? '尚未保存，拍照识别不可用' : '已保存，输入可替换'}
+          />
+        </Field>
+        <div className="recognize-key-row">
+          <button type="button" className="btn btn-primary" disabled={keyDraft.trim() === ''} onClick={saveKey}>
+            保存
+          </button>
+          <button type="button" className="btn btn-ghost" disabled={aiKey === ''} onClick={clearKey}>
+            清除
+          </button>
+        </div>
+        <p className="muted">
+          识别 Key 只保存在这台设备的本地存储，不会包含在导出的 JSON 备份里。拍照识别时，照片只会发送到
+          api.agnes-ai.cn 用于识别，不会被保存。
+        </p>
+      </div>
 
       <div className="settings-actions">
         <button type="button" className="btn btn-ghost btn-block" onClick={download}>

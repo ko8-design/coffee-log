@@ -2288,3 +2288,36 @@ button {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ── 拍照识别 ─────────────────────────── */
+
+.recognize-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.recognize-preview {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+}
+
+.recognize-key {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.recognize-key .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.recognize-key-row {
+  display: flex;
+  gap: 10px;
+}

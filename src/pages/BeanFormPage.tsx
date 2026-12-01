@@ -1,6 +1,13 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { EmptyState, Field, Notice, PageHeader } from '../components/ui';
+import {
+  applyExtract,
+  loadAiKey,
+  recognizeBeanPhoto,
+  saveAiKey,
+  type RecognizeFailure,
+} from '../ai/recognize';
 import { useStore } from '../data/store';
 import { todayISO } from '../domain/format';
 import {
@@ -73,6 +80,19 @@ function optionalNumber(value: string): number | null {
   return Number.isFinite(parsed) ? Math.max(0, parsed) : null;
 }
 
+const FAILURE_TEXT: Record<RecognizeFailure, string> = {
+  'missing-key': '还没有保存识别 Key，请在下方填写并保存。',
+  auth: '识别 Key 无效，请在设置里重新填写。',
+  network: '识别请求失败，请检查网络后重试。',
+  http: '识别服务返回错误，请稍后重试。',
+  parse: '无法解析识别结果，请重试或换一张更清晰的照片。',
+};
+
+interface RecognizeStatus {
+  tone: 'info' | 'error';
+  text: string;
+}
+
 export default function BeanFormPage() {
   const { data, addBean, updateBean } = useStore();
   const { id } = useParams<{ id: string }>();
@@ -80,6 +100,27 @@ export default function BeanFormPage() {
   const existing = id ? data.beans.find((bean) => bean.id === id) : undefined;
   const [form, setForm] = useState<BeanFormState>(() => (existing ? toForm(existing) : emptyForm()));
   const [error, setError] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [aiKey, setAiKey] = useState(() => loadAiKey());
+  const [keyDraft, setKeyDraft] = useState('');
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [recognizing, setRecognizing] = useState(false);
+  const [status, setStatus] = useState<RecognizeStatus | null>(null);
+  const [roastTouched, setRoastTouched] = useState(false);
+  const formRef = useRef(form);
+  formRef.current = form;
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+    };
+  }, [photoUrl]);
+
+  useEffect(() => {
+    return () => abortRef.current?.abort();
+  }, []);
 
   if (id && !existing) {
     return (
@@ -100,6 +141,61 @@ export default function BeanFormPage() {
 
   const set = <K extends keyof BeanFormState>(key: K, value: BeanFormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
+  };
+
+  const recognizeCurrent = async (file: File) => {
+    if (aiKey.trim() === '') {
+      setStatus({ tone: 'error', text: FAILURE_TEXT['missing-key'] });
+      return;
+    }
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setRecognizing(true);
+    setStatus({ tone: 'info', text: '正在识别…' });
+    const outcome = await recognizeBeanPhoto(file, aiKey, controller.signal);
+    if (controller.signal.aborted) return;
+    setRecognizing(false);
+    if (!outcome.ok) {
+      const detail = outcome.detail && outcome.error !== 'auth' ? `（${outcome.detail}）` : '';
+      setStatus({ tone: 'error', text: `${FAILURE_TEXT[outcome.error]}${detail}` });
+      return;
+    }
+    const applied = applyExtract(formRef.current, outcome.data, {
+      fillRoastLevel: !existing && !roastTouched,
+    });
+    setForm((current) => ({ ...current, ...applied.form }));
+    if (applied.filled.length === 0 && applied.kept.length === 0) {
+      setStatus({ tone: 'info', text: '没有识别到可填入的信息。' });
+      return;
+    }
+    const keptNote = applied.kept.length > 0 ? `（保留了你填写的内容：${applied.kept.join('、')}）` : '';
+    setStatus({ tone: 'info', text: `已填入 ${applied.filled.length} 项${keptNote}` });
+  };
+
+  const handlePhotoFile = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setPhotoFile(file);
+    setPhotoUrl(URL.createObjectURL(file));
+    void recognizeCurrent(file);
+  };
+
+  const clearPhoto = () => {
+    abortRef.current?.abort();
+    setRecognizing(false);
+    setPhotoFile(null);
+    setPhotoUrl('');
+    setStatus(null);
+  };
+
+  const saveKey = () => {
+    const key = keyDraft.trim();
+    if (key === '') return;
+    saveAiKey(key);
+    setAiKey(key);
+    setKeyDraft('');
   };
 
   const submit = (event: FormEvent) => {
@@ -144,6 +240,57 @@ export default function BeanFormPage() {
       />
 
       <form className="form" onSubmit={submit}>
+        <section className="card form-section">
+          <h2>拍照识别</h2>
+          <p className="field-hint">照片只用于这一次识别，不会被保存。</p>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden-input"
+            onChange={handlePhotoFile}
+          />
+          <div className="recognize-row">
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={recognizing}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {recognizing ? '正在识别…' : '拍照 / 选图识别'}
+            </button>
+            {photoUrl ? <img className="recognize-preview" src={photoUrl} alt="待识别的豆袋照片" /> : null}
+            {photoFile && photoUrl && status?.tone === 'error' && !recognizing ? (
+              <button type="button" className="btn btn-ghost" onClick={() => void recognizeCurrent(photoFile)}>
+                重试识别
+              </button>
+            ) : null}
+            {photoUrl ? (
+              <button type="button" className="btn btn-ghost" disabled={recognizing} onClick={clearPhoto}>
+                删除图片
+              </button>
+            ) : null}
+          </div>
+          {aiKey === '' ? (
+            <div className="recognize-key">
+              <Field label="识别 Key">
+                <input
+                  className="input"
+                  type="password"
+                  name="aiKey"
+                  value={keyDraft}
+                  onChange={(event) => setKeyDraft(event.target.value)}
+                  placeholder="粘贴识别服务的 API Key"
+                />
+              </Field>
+              <button type="button" className="btn btn-primary" disabled={keyDraft.trim() === ''} onClick={saveKey}>
+                保存
+              </button>
+            </div>
+          ) : null}
+          {status ? <Notice tone={status.tone}>{status.text}</Notice> : null}
+        </section>
+
         <section className="card form-section">
           <h2>基本信息</h2>
           <div className="form-grid">
@@ -231,7 +378,10 @@ export default function BeanFormPage() {
                 className="input"
                 name="roastLevel"
                 value={form.roastLevel}
-                onChange={(event) => set('roastLevel', event.target.value as RoastLevel)}
+                onChange={(event) => {
+                  set('roastLevel', event.target.value as RoastLevel);
+                  setRoastTouched(true);
+                }}
               >
                 {ROAST_LEVELS.map((level) => (
                   <option key={level} value={level}>
