@@ -107,6 +107,7 @@ export default function BeanFormPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const beanPhotoInputRef = useRef<HTMLInputElement>(null);
   const [aiKey, setAiKey] = useState(() => loadAiKey());
+  const [showKey, setShowKey] = useState(false);
   const [keyDraft, setKeyDraft] = useState('');
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoUrl, setPhotoUrl] = useState('');
@@ -152,6 +153,7 @@ export default function BeanFormPage() {
 
   const recognizeCurrent = async (file: File) => {
     if (aiKey.trim() === '') {
+      setShowKey(true);
       setStatus({ tone: 'error', text: FAILURE_TEXT['missing-key'] });
       return;
     }
@@ -224,6 +226,8 @@ export default function BeanFormPage() {
     saveAiKey(key);
     setAiKey(key);
     setKeyDraft('');
+    setShowKey(false);
+    setStatus({ tone: 'info', text: '识别 Key 已保存到这台设备。' });
   };
 
   const submit = (event: FormEvent) => {
@@ -271,7 +275,9 @@ export default function BeanFormPage() {
       <form className="form" onSubmit={submit}>
         <section className="card form-section">
           <h2>拍照识别</h2>
-          <p className="field-hint">照片只用于这一次识别，不会被保存。</p>
+          <p className="field-hint">
+            照片只用于这一次识别，不会被保存。不填识别 Key 也能正常记豆，只是没有 AI 识别。
+          </p>
           <input
             ref={fileInputRef}
             type="file"
@@ -284,7 +290,17 @@ export default function BeanFormPage() {
               type="button"
               className="btn btn-primary"
               disabled={recognizing}
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => {
+                if (aiKey.trim() === '') {
+                  setShowKey(true);
+                  setStatus({
+                    tone: 'info',
+                    text: '拍照识别需要一次性的 API Key，填一次就够；不填也不影响其它功能。',
+                  });
+                  return;
+                }
+                fileInputRef.current?.click();
+              }}
             >
               {recognizing ? '正在识别…' : '拍照 / 选图识别'}
             </button>
@@ -300,7 +316,7 @@ export default function BeanFormPage() {
               </button>
             ) : null}
           </div>
-          {aiKey === '' ? (
+          {showKey ? (
             <div className="recognize-key">
               <Field label="识别 Key">
                 <input
