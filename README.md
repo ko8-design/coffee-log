@@ -2,6 +2,8 @@
 
 个人手冲咖啡记录网站。记录豆子、冲煮参数和品鉴，按豆子回看和比较评分。数据只保存在浏览器本地。
 
+在线版本：<https://ko8-design.github.io/coffee-log/>（GitHub Pages，构建产物在 `gh-pages` 分支）。
+
 ## 运行
 
 ```bash
