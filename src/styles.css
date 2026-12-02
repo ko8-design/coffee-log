@@ -2466,3 +2466,140 @@ button {
     radial-gradient(44% 46% at 86% 92%, #aab8cf 0%, rgba(170, 184, 207, 0) 70%),
     #eff2f8;
 }
+
+/* ── 月度花费 ─────────────────────────── */
+
+.spend-panel {
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.spend-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.spend-kicker,
+.spend-span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.spend-kicker {
+  color: var(--muted);
+}
+
+.spend-span {
+  color: var(--faint);
+  letter-spacing: 0.06em;
+}
+
+.spend-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.spend-total {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.spend-currency {
+  font-size: 20px;
+  font-weight: 600;
+  margin-right: 3px;
+  color: var(--iris-deep);
+}
+
+.spend-delta {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.spend-delta.is-up {
+  color: var(--berry-ink);
+  background: rgba(224, 26, 106, 0.1);
+}
+
+.spend-delta.is-down {
+  color: var(--teal-ink);
+  background: rgba(20, 184, 166, 0.14);
+}
+
+.spend-delta.is-flat {
+  color: var(--muted);
+  background: rgba(95, 107, 120, 0.1);
+}
+
+.spend-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 2px 0 6px;
+}
+
+.spend-chart {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  height: 54px;
+  align-items: end;
+}
+
+.spend-bar {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.spend-bar > span {
+  display: block;
+  width: 100%;
+  min-height: 4px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, rgba(70, 100, 140, 0.5), rgba(70, 100, 140, 0.16));
+}
+
+.spend-bar.is-current > span {
+  background: linear-gradient(180deg, var(--iris), var(--iris-deep));
+  box-shadow: 0 4px 12px -4px rgba(109, 77, 255, 0.5);
+}
+
+.spend-bar.is-empty > span {
+  min-height: 2px;
+  border-radius: 2px;
+  background: rgba(110, 122, 135, 0.16);
+}
+
+.spend-axis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: var(--faint);
+  text-align: center;
+}
+
+.spend-axis .is-current {
+  color: var(--iris-deep);
+  font-weight: 700;
+}

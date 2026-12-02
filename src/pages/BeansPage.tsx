@@ -5,6 +5,7 @@ import { CountryFlag, countryKey } from '../components/flags';
 import { OriginMap } from '../components/OriginMap';
 import { PHOTOS, Photo } from '../components/photos';
 import { BeanImage } from '../components/BeanImage';
+import { SpendPanel } from '../components/SpendPanel';
 import { useStore } from '../data/store';
 import { restDays, todayISO } from '../domain/format';
 import { BEAN_STATUSES, type BeanStatus } from '../domain/types';
@@ -86,6 +87,8 @@ export default function BeansPage() {
           <strong className="hud-value">{data.equipment.length}</strong>
         </div>
       </section>
+
+      <SpendPanel beans={data.beans} />
 
       {data.beans.length > 0 ? (
         <section className="card map-panel">
