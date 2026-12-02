@@ -35,8 +35,8 @@
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --radius-lg: 28px;
-  --radius: 22px;
+  --radius-lg: 24px;
+  --radius: 20px;
   --radius-sm: 14px;
   --radius-pill: 999px;
 
@@ -168,7 +168,7 @@ button {
 /* ── 页头 ─────────────────────────────── */
 
 .page-header {
-  padding: 10px 0 4px;
+  padding: 6px 0 2px;
 }
 
 .page-header-row {
@@ -207,20 +207,17 @@ button {
 }
 
 .page-title {
-  font-family: var(--font-serif);
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
   overflow-wrap: anywhere;
 }
 
 .page-subtitle {
-  margin-top: 7px;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  margin-top: 3px;
+  font-size: 13px;
   color: var(--muted);
+  font-weight: 600;
 }
 
 .page-actions {
@@ -728,8 +725,7 @@ button {
   flex: none;
   width: 86px;
   height: 86px;
-  /* 同心圆角：卡 22px − 内边距 14px */
-  border-radius: 8px;
+  border-radius: 18px;
   overflow: hidden;
   background: var(--surface-2);
   box-shadow:
@@ -2289,7 +2285,7 @@ button {
   }
 
   .page-title {
-    font-size: 40px;
+    font-size: 32px;
   }
 
   .home-hero {
