@@ -4,7 +4,7 @@ import { EmptyState, Field, MiniBars, PageHeader, TrendMark } from '../component
 import { CountryFlag } from '../components/flags';
 import { Score } from '../components/Score';
 import { BeanImage } from '../components/BeanImage';
-import { RecordDeck } from '../components/RecordDeck';
+import { RecordDeck, RecordOverlay } from '../components/RecordDeck';
 import { useStore } from '../data/store';
 import {
   ALTITUDE_BANDS,
@@ -32,6 +32,7 @@ export default function ScorePage() {
   const { data } = useStore();
   const [filters, setFilters] = useState<ScoreFilters>(EMPTY_SCORE_FILTERS);
   const [sort, setSort] = useState<ScoreSort>('average');
+  const [expanded, setExpanded] = useState<BrewRecord | null>(null);
 
   const countries = useMemo(() => uniqueValues(data.beans.map((bean) => bean.country)), [data.beans]);
   const processes = useMemo(() => uniqueValues(data.beans.map((bean) => bean.process)), [data.beans]);
@@ -59,6 +60,9 @@ export default function ScorePage() {
 
   const visible = useMemo(() => sortScoreRows(filterScoreRows(rows, filters), sort), [rows, filters, sort]);
 
+  const featured = visible[0];
+  const rest = visible.slice(1);
+
   const moreActive = [
     filters.region,
     filters.altitude,
@@ -74,6 +78,55 @@ export default function ScorePage() {
   return (
     <div className="page">
       <PageHeader title="评分" subtitle="按豆子比较六维和总分" />
+
+      {featured ? (
+        <section className="score-hero">
+          <Link to={`/beans/${featured.bean.id}`} className="score-card-head">
+            <div className="score-card-id">
+              <BeanImage bean={featured.bean} className="thumb-photo" />
+              <div>
+                <h2>{featured.bean.name}</h2>
+                <p className="bean-origin">
+                  <CountryFlag country={featured.bean.country} />
+                  <span>
+                    {[featured.bean.roaster, featured.bean.country, featured.bean.region]
+                      .filter(Boolean)
+                      .join('　') || '未填写产地'}
+                  </span>
+                </p>
+              </div>
+            </div>
+            <div className="score-card-total">
+              <Score
+                value={
+                  featured.summary.averageTotal === null
+                    ? '—'
+                    : formatScore(featured.summary.averageTotal)
+                }
+                label="平均"
+              />
+              <TrendMark trend={featured.summary.trend} />
+            </div>
+          </Link>
+
+          <RecordDeck
+            records={recordsByBean.get(featured.bean.id) ?? []}
+            onExpand={setExpanded}
+          />
+
+          {featured.summary.dimensionAverages ? (
+            <MiniBars values={featured.summary.dimensionAverages} />
+          ) : null}
+
+          <div className="score-card-foot">
+            <span>{featured.summary.recordCount} 次记录</span>
+            <span>
+              最近{' '}
+              {featured.summary.latestBrewedAt ? formatDate(featured.summary.latestBrewedAt) : '—'}
+            </span>
+          </div>
+        </section>
+      ) : null}
 
       <section className="card filter-panel">
         <div className="form-grid filter-grid">
@@ -294,7 +347,7 @@ export default function ScorePage() {
         />
       ) : (
         <div className="list">
-          {visible.map(({ bean, summary }) => (
+          {rest.map(({ bean, summary }) => (
             <article
               className="card score-card is-vivid"
               key={bean.id}
@@ -323,8 +376,6 @@ export default function ScorePage() {
                 </div>
               </Link>
 
-              <RecordDeck records={recordsByBean.get(bean.id) ?? []} />
-
               <p className="bean-meta">
                 {[bean.variety, bean.process, bean.roastLevel].filter(Boolean).join('　') || '—'}
               </p>
@@ -339,6 +390,10 @@ export default function ScorePage() {
           ))}
         </div>
       )}
+
+      {expanded ? (
+        <RecordOverlay record={expanded} onClose={() => setExpanded(null)} />
+      ) : null}
     </div>
   );
 }
