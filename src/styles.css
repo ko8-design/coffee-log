@@ -31,7 +31,7 @@
   --danger: #c2264e;
   --danger-bg: rgba(216, 31, 90, 0.12);
 
-  --font-serif: 'Iowan Old Style', 'Palatino', 'Songti SC', 'STSong', 'Noto Serif SC', Georgia, serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
@@ -208,8 +208,8 @@ button {
 
 .page-title {
   font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 0.01em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 
@@ -391,7 +391,7 @@ button {
   background: rgba(109, 77, 255, 0.1);
   border: 1px solid rgba(109, 77, 255, 0.28);
   color: var(--iris-deep);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.32em;
@@ -399,7 +399,7 @@ button {
 
 .poster-eyebrow {
   margin-top: 16px;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-style: italic;
   font-size: 12.5px;
   color: var(--muted);
@@ -408,11 +408,11 @@ button {
 
 .poster-headline {
   margin-top: 6px;
-  font-family: var(--font-serif);
-  font-size: 27px;
+  font-family: var(--font-display);
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: 0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -439,7 +439,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 11.5px;
   letter-spacing: 0.3em;
   color: var(--ink-soft);
@@ -501,7 +501,7 @@ button {
   margin-top: 14px;
   padding-top: 10px;
   border-top: 1px solid rgba(26, 32, 40, 0.1);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 10px;
   letter-spacing: 0.22em;
   color: var(--muted);
@@ -1128,7 +1128,7 @@ button {
 }
 
 .score-tag-value {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 19px;
   font-weight: 700;
   line-height: 1;
@@ -2556,7 +2556,7 @@ button {
 }
 
 .spend-total {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 42px;
   font-weight: 600;
   line-height: 1;
@@ -2669,10 +2669,11 @@ button {
 }
 
 .score-card.is-vivid .score-card-id h2 {
-  font-family: var(--font-serif);
-  font-size: 23px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .score-card.is-vivid .bean-origin {
@@ -2820,7 +2821,7 @@ button {
 }
 
 .tasting-id strong {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 16.5px;
   font-weight: 700;
   line-height: 1.1;
@@ -2839,7 +2840,7 @@ button {
 
 .tasting-total {
   flex: none;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 26px;
   font-weight: 700;
   line-height: 1;
