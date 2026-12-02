@@ -2725,47 +2725,56 @@ button {
   box-shadow: none;
 }
 
-/* ── 记录卡牌 ─────────────────────────── */
+/* ── 评分卡牌堆 ───────────────────────── */
+
+.score-hero {
+  padding: 2px 0 0;
+}
 
 .deck {
   position: relative;
-  height: 224px;
-  margin: 4px 0 6px;
+  height: 356px;
+  margin: 4px 0 2px;
 }
 
 .deck-card {
   position: absolute;
   left: 50%;
   top: 12px;
-  width: 148px;
-  height: 196px;
-  margin-left: -74px;
-  border-radius: 16px;
+  width: 218px;
+  height: 318px;
+  margin-left: -109px;
+  border-radius: 18px;
   overflow: hidden;
-  background: #14161c;
+  display: flex;
+  flex-direction: column;
+  background: var(--vivid-bg, #14161c);
+  color: #fff;
   box-shadow:
-    0 10px 22px -10px rgba(16, 18, 22, 0.55),
+    0 18px 36px -16px rgba(16, 18, 22, 0.5),
     inset 0 0 0 1px rgba(255, 255, 255, 0.28);
   transform-origin: 50% 88%;
 }
 
-.deck-card:not(.is-top) {
-  filter: brightness(0.9);
+.tasting-art {
+  position: relative;
+  flex: none;
+  height: 86px;
+  background: rgba(16, 18, 22, 0.3);
 }
 
-.deck-art {
-  position: absolute;
-  inset: 0;
+.tasting-art img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.deck-date {
+.tasting-date {
   position: absolute;
-  left: 6px;
-  top: 6px;
-  padding: 3px 6px;
+  left: 8px;
+  top: 8px;
+  padding: 3px 7px;
   border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 9px;
@@ -2775,68 +2784,116 @@ button {
   background: rgba(16, 18, 22, 0.78);
 }
 
-.deck-score {
-  position: absolute;
-  right: 7px;
-  bottom: 5px;
-  font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 700;
-  line-height: 1;
-  color: #fff;
-  text-shadow: 0 1px 6px rgba(16, 18, 22, 0.65);
-}
-
-.deck-empty {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 12px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.score-hero {
+.tasting-body {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  padding: 10px 11px 12px;
+  min-height: 0;
+}
+
+.tasting-head {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  padding: 2px 2px 6px;
 }
 
-.score-hero .score-card-head {
-  color: inherit;
-  text-decoration: none;
+.tasting-thumb {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
 }
 
-.score-hero .score-card-id h2 {
+.tasting-id {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tasting-id strong {
   font-family: var(--font-serif);
-  font-size: 27px;
+  font-size: 16.5px;
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.score-hero .score-tag-value {
-  font-size: 44px;
-  color: var(--ink);
+.tasting-id span {
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tasting-total {
+  flex: none;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tasting-body .mini-bars {
+  gap: 5px;
+}
+
+.tasting-body .mini-bar {
+  gap: 7px;
+}
+
+.tasting-body .mini-bar-label {
+  width: 30px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tasting-body .mini-block {
+  height: 6px;
+  border-radius: 2.5px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.tasting-body .mini-block.on {
+  background: #fff;
+  box-shadow: none;
+}
+
+.tasting-meta {
+  margin-top: auto;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.66);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .deck-hit {
   position: absolute;
-  inset: -4px;
+  inset: -6px;
   z-index: 60;
   padding: 0;
   border: 0;
-  border-radius: 14px;
+  border-radius: 18px;
   background: transparent;
   cursor: pointer;
 }
 
 .deck-hit:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--iris-deep);
   outline-offset: 2px;
 }
 
@@ -2850,51 +2907,81 @@ button {
   color: var(--muted);
 }
 
-.deck-detail {
-  display: none;
+/* ── 卡牌浮层 ─────────────────────────── */
+
+.deck-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(10, 12, 16, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: overlay-in 0.18s ease;
 }
 
-.deck.is-open .deck-hit,
-.deck.is-open .deck-hint,
-.deck.is-open .deck-card:not(.is-top) {
-  display: none;
-}
-
-.deck.is-open {
-  height: auto;
-}
-
-.deck.is-open .deck-card.is-top {
+.deck-overlay-card {
   position: relative;
-  left: auto;
-  top: auto;
-  margin: 0;
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
+  width: min(330px, 100%);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--vivid-bg, #14161c);
+  color: #fff;
+  box-shadow:
+    0 30px 70px -20px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  animation: card-zoom 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.25);
 }
 
-.deck.is-open .deck-art {
-  position: static;
-  display: block;
-  width: 100%;
+.deck-overlay-card .tasting-art {
   height: 150px;
 }
 
-.deck.is-open .deck-score {
-  top: 120px;
-  bottom: auto;
+.deck-overlay-card .tasting-body {
+  padding: 14px 14px 12px;
+  gap: 12px;
 }
 
-.deck-detail {
-  position: relative;
+.deck-overlay-card .tasting-meta {
+  display: none;
+}
+
+.deck-overlay-card .tasting-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+
+.deck-overlay-card .tasting-id strong {
+  font-size: 21px;
+}
+
+.deck-overlay-card .tasting-id span {
+  font-size: 10.5px;
+}
+
+.deck-overlay-card .tasting-total {
+  font-size: 38px;
+}
+
+.deck-overlay-card .mini-bar-label {
+  width: 36px;
+  font-size: 11px;
+}
+
+.deck-overlay-card .mini-block {
+  height: 7px;
+}
+
+.deck-extra {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px 12px 10px;
-  background: rgba(16, 18, 22, 0.55);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  padding: 0 14px 14px;
 }
 
 .deck-params {
@@ -2903,21 +2990,7 @@ button {
   color: rgba(255, 255, 255, 0.85);
 }
 
-.deck-detail .mini-bar-label {
-  width: 40px;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.deck-detail .mini-block {
-  background: rgba(255, 255, 255, 0.24);
-}
-
-.deck-detail .mini-block.on {
-  background: #fff;
-  box-shadow: none;
-}
-
-.deck-detail .tag {
+.deck-extra .tag {
   color: #fff;
   background: rgba(255, 255, 255, 0.14);
   border-color: rgba(255, 255, 255, 0.3);
@@ -2947,45 +3020,6 @@ button {
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
-}
-
-/* ── 卡牌浮层 ─────────────────────────── */
-
-.deck-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(10, 12, 16, 0.6);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  animation: overlay-in 0.18s ease;
-}
-
-.deck-overlay-card {
-  position: relative;
-  width: min(340px, 100%);
-  border-radius: 20px;
-  overflow: hidden;
-  background: #14161c;
-  box-shadow:
-    0 30px 70px -20px rgba(0, 0, 0, 0.7),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-  animation: card-zoom 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.25);
-}
-
-.deck-overlay-art {
-  display: block;
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-}
-
-.deck-overlay-card .deck-score {
-  top: 168px;
-  bottom: auto;
 }
 
 @keyframes overlay-in {

@@ -1,27 +1,71 @@
-import { useEffect } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { BeanImage } from './BeanImage';
 import { MiniBars } from './ui';
 import { formatDate, formatScore, paramSummary } from '../domain/format';
 import { totalOf } from '../domain/scoring';
-import { stableIndex } from '../domain/vivid';
-import type { BrewRecord } from '../domain/types';
+import { stableIndex, vividOf } from '../domain/vivid';
+import type { Bean, BrewRecord, Scores } from '../domain/types';
 
 const DECK_ART = ['/photos/deck-1.jpg', '/photos/deck-2.jpg', '/photos/deck-3.jpg'];
 
 const DECK_TRANSFORMS = [
-  'rotate(-8deg) translate(36px, 12px)',
-  'rotate(-18deg) translate(6px, 2px)',
-  'rotate(-28deg) translate(-28px, -8px)',
+  'rotate(-7deg) translate(34px, 14px)',
+  'rotate(-16deg) translate(4px, 2px)',
+  'rotate(-25deg) translate(-30px, -8px)',
 ];
+
+const EMPTY_SCORES: Scores = { 酸质: 0, 甜感: 0, 苦: 0, Body: 0, 余韵: 0, 平衡: 0 };
 
 function artOf(recordId: string): string {
   return DECK_ART[stableIndex(recordId, DECK_ART.length)];
 }
 
+function CardFace({
+  bean,
+  record,
+  artIndex,
+}: {
+  bean: Bean;
+  record: BrewRecord | null;
+  artIndex: number;
+}) {
+  return (
+    <>
+      <div className="tasting-art">
+        <img
+          src={record ? artOf(record.id) : DECK_ART[artIndex]}
+          alt=""
+          loading="lazy"
+        />
+        <span className="tasting-date">{record ? formatDate(record.brewedAt) : '待记录'}</span>
+      </div>
+      <div className="tasting-body">
+        <div className="tasting-head">
+          <BeanImage bean={bean} className="tasting-thumb" />
+          <div className="tasting-id">
+            <strong>{bean.name}</strong>
+            <span>
+              {[bean.roaster, bean.country].filter(Boolean).join(' · ') || '未填写烘焙商'}
+            </span>
+          </div>
+          <span className="tasting-total">{record ? formatScore(totalOf(record)) : '—'}</span>
+        </div>
+        <MiniBars values={record ? record.scores : EMPTY_SCORES} />
+        <p className="tasting-meta">
+          {record ? paramSummary(record) : '还没有冲煮记录'}
+        </p>
+      </div>
+    </>
+  );
+}
+
 export function RecordDeck({
+  bean,
   records,
   onExpand,
 }: {
+  bean: Bean;
   records: BrewRecord[];
   onExpand: (record: BrewRecord) => void;
 }) {
@@ -30,30 +74,22 @@ export function RecordDeck({
     records[1] ?? null,
     records[2] ?? null,
   ];
-  const transforms = DECK_TRANSFORMS;
 
   return (
     <div className="deck">
       {slots.map((record, index) => (
         <div
           key={record?.id ?? `slot-${index}`}
-          className={index === 0 ? 'deck-card is-top' : 'deck-card'}
-          style={{ zIndex: 30 - index * 10, transform: transforms[index] }}
+          className="deck-card"
+          style={
+            {
+              zIndex: 30 - index * 10,
+              transform: DECK_TRANSFORMS[index],
+              '--vivid-bg': vividOf(record?.id ?? `${bean.id}-slot-${index}`).bg,
+            } as CSSProperties
+          }
         >
-          <img
-            className="deck-art"
-            src={record ? artOf(record.id) : DECK_ART[index]}
-            alt=""
-            loading="lazy"
-          />
-          {record ? (
-            <>
-              <span className="deck-date">{formatDate(record.brewedAt)}</span>
-              <span className="deck-score">{formatScore(totalOf(record))}</span>
-            </>
-          ) : (
-            <span className="deck-empty">待记录</span>
-          )}
+          <CardFace bean={bean} record={record} artIndex={index} />
         </div>
       ))}
 
@@ -61,7 +97,7 @@ export function RecordDeck({
         <button
           type="button"
           className="deck-hit"
-          aria-label={`放大最近一次冲煮，${formatDate(records[0].brewedAt)}`}
+          aria-label={`放大最近一次评分，${formatDate(records[0].brewedAt)}`}
           onClick={() => onExpand(records[0])}
         />
       ) : null}
@@ -74,9 +110,11 @@ export function RecordDeck({
 }
 
 export function RecordOverlay({
+  bean,
   record,
   onClose,
 }: {
+  bean: Bean;
   record: BrewRecord;
   onClose: () => void;
 }) {
@@ -90,13 +128,14 @@ export function RecordOverlay({
 
   return (
     <div className="deck-overlay" role="dialog" aria-modal="true" onClick={onClose}>
-      <div className="deck-overlay-card" onClick={(event) => event.stopPropagation()}>
-        <img className="deck-overlay-art" src={artOf(record.id)} alt="" />
-        <span className="deck-date">{formatDate(record.brewedAt)}</span>
-        <span className="deck-score">{formatScore(totalOf(record))}</span>
-        <div className="deck-detail">
+      <div
+        className="deck-overlay-card"
+        style={{ '--vivid-bg': vividOf(record.id).bg } as CSSProperties}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <CardFace bean={bean} record={record} artIndex={0} />
+        <div className="deck-extra">
           <p className="deck-params">{paramSummary(record)}</p>
-          <MiniBars values={record.scores} />
           {record.flavorTags.length > 0 ? (
             <div className="tag-row">
               {record.flavorTags.slice(0, 4).map((tag) => (

@@ -81,50 +81,11 @@ export default function ScorePage() {
 
       {featured ? (
         <section className="score-hero">
-          <Link to={`/beans/${featured.bean.id}`} className="score-card-head">
-            <div className="score-card-id">
-              <BeanImage bean={featured.bean} className="thumb-photo" />
-              <div>
-                <h2>{featured.bean.name}</h2>
-                <p className="bean-origin">
-                  <CountryFlag country={featured.bean.country} />
-                  <span>
-                    {[featured.bean.roaster, featured.bean.country, featured.bean.region]
-                      .filter(Boolean)
-                      .join('　') || '未填写产地'}
-                  </span>
-                </p>
-              </div>
-            </div>
-            <div className="score-card-total">
-              <Score
-                value={
-                  featured.summary.averageTotal === null
-                    ? '—'
-                    : formatScore(featured.summary.averageTotal)
-                }
-                label="平均"
-              />
-              <TrendMark trend={featured.summary.trend} />
-            </div>
-          </Link>
-
           <RecordDeck
+            bean={featured.bean}
             records={recordsByBean.get(featured.bean.id) ?? []}
             onExpand={setExpanded}
           />
-
-          {featured.summary.dimensionAverages ? (
-            <MiniBars values={featured.summary.dimensionAverages} />
-          ) : null}
-
-          <div className="score-card-foot">
-            <span>{featured.summary.recordCount} 次记录</span>
-            <span>
-              最近{' '}
-              {featured.summary.latestBrewedAt ? formatDate(featured.summary.latestBrewedAt) : '—'}
-            </span>
-          </div>
         </section>
       ) : null}
 
@@ -391,8 +352,12 @@ export default function ScorePage() {
         </div>
       )}
 
-      {expanded ? (
-        <RecordOverlay record={expanded} onClose={() => setExpanded(null)} />
+      {expanded && featured ? (
+        <RecordOverlay
+          bean={featured.bean}
+          record={expanded}
+          onClose={() => setExpanded(null)}
+        />
       ) : null}
     </div>
   );
