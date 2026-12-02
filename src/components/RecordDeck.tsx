@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { BeanImage } from './BeanImage';
 import { MiniBars } from './ui';
@@ -167,5 +167,18 @@ export function RecordOverlay({
         </div>
       </div>
     </div>
+  );
+}
+
+export function FeaturedDeck({ bean, records }: { bean: Bean; records: BrewRecord[] }) {
+  const [expanded, setExpanded] = useState<BrewRecord | null>(null);
+
+  return (
+    <>
+      <RecordDeck bean={bean} records={records} onExpand={setExpanded} />
+      {expanded ? (
+        <RecordOverlay bean={bean} record={expanded} onClose={() => setExpanded(null)} />
+      ) : null}
+    </>
   );
 }

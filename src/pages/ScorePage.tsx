@@ -4,7 +4,7 @@ import { EmptyState, Field, MiniBars, PageHeader, TrendMark } from '../component
 import { CountryFlag } from '../components/flags';
 import { Score } from '../components/Score';
 import { BeanImage } from '../components/BeanImage';
-import { RecordDeck, RecordOverlay } from '../components/RecordDeck';
+import { FeaturedDeck } from '../components/RecordDeck';
 import { useStore } from '../data/store';
 import {
   ALTITUDE_BANDS,
@@ -32,7 +32,6 @@ export default function ScorePage() {
   const { data } = useStore();
   const [filters, setFilters] = useState<ScoreFilters>(EMPTY_SCORE_FILTERS);
   const [sort, setSort] = useState<ScoreSort>('average');
-  const [expanded, setExpanded] = useState<BrewRecord | null>(null);
 
   const countries = useMemo(() => uniqueValues(data.beans.map((bean) => bean.country)), [data.beans]);
   const processes = useMemo(() => uniqueValues(data.beans.map((bean) => bean.process)), [data.beans]);
@@ -81,10 +80,9 @@ export default function ScorePage() {
 
       {featured ? (
         <section className="score-hero">
-          <RecordDeck
+          <FeaturedDeck
             bean={featured.bean}
             records={recordsByBean.get(featured.bean.id) ?? []}
-            onExpand={setExpanded}
           />
         </section>
       ) : null}
@@ -352,13 +350,6 @@ export default function ScorePage() {
         </div>
       )}
 
-      {expanded && featured ? (
-        <RecordOverlay
-          bean={featured.bean}
-          record={expanded}
-          onClose={() => setExpanded(null)}
-        />
-      ) : null}
     </div>
   );
 }
