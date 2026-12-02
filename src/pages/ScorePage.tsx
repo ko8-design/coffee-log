@@ -1,14 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { EmptyState, Field, MiniBars, PageHeader, TrendMark } from '../components/ui';
 import { CountryFlag } from '../components/flags';
 import { Score } from '../components/Score';
 import { BeanImage } from '../components/BeanImage';
+import { RecordDeck } from '../components/RecordDeck';
 import { useStore } from '../data/store';
 import {
   ALTITUDE_BANDS,
   EMPTY_SCORE_FILTERS,
   filterScoreRows,
+  sortRecordsNewestFirst,
   sortScoreRows,
   uniqueValues,
   type ScoreFilters,
@@ -16,7 +18,8 @@ import {
 } from '../domain/filters';
 import { formatDate, formatScore } from '../domain/format';
 import { summarizeBean } from '../domain/scoring';
-import { ROAST_LEVELS } from '../domain/types';
+import { vividOf } from '../domain/vivid';
+import { ROAST_LEVELS, type BrewRecord } from '../domain/types';
 
 const SORTS: ScoreSort[] = ['average', 'count', 'latest'];
 const SORT_LABELS: Record<ScoreSort, string> = {
@@ -43,6 +46,16 @@ export default function ScorePage() {
         .filter((row) => row.summary.recordCount > 0),
     [data.beans, data.records],
   );
+
+  const recordsByBean = useMemo(() => {
+    const map = new Map<string, BrewRecord[]>();
+    for (const record of sortRecordsNewestFirst(data.records)) {
+      const list = map.get(record.beanId);
+      if (list) list.push(record);
+      else map.set(record.beanId, [record]);
+    }
+    return map;
+  }, [data.records]);
 
   const visible = useMemo(() => sortScoreRows(filterScoreRows(rows, filters), sort), [rows, filters, sort]);
 
@@ -282,8 +295,12 @@ export default function ScorePage() {
       ) : (
         <div className="list">
           {visible.map(({ bean, summary }) => (
-            <Link to={`/beans/${bean.id}`} className="card score-card" key={bean.id}>
-              <div className="score-card-head">
+            <article
+              className="card score-card is-vivid"
+              key={bean.id}
+              style={{ '--vivid-bg': vividOf(bean.id).bg } as CSSProperties}
+            >
+              <Link to={`/beans/${bean.id}`} className="score-card-head">
                 <div className="score-card-id">
                   <BeanImage bean={bean} className="thumb-photo" />
                   <div>
@@ -304,7 +321,9 @@ export default function ScorePage() {
                   />
                   <TrendMark trend={summary.trend} />
                 </div>
-              </div>
+              </Link>
+
+              <RecordDeck records={recordsByBean.get(bean.id) ?? []} />
 
               <p className="bean-meta">
                 {[bean.variety, bean.process, bean.roastLevel].filter(Boolean).join('　') || '—'}
@@ -316,7 +335,7 @@ export default function ScorePage() {
                 <span>{summary.recordCount} 次记录</span>
                 <span>最近 {summary.latestBrewedAt ? formatDate(summary.latestBrewedAt) : '—'}</span>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       )}

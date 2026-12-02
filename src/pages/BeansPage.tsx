@@ -8,6 +8,7 @@ import { BeanImage } from '../components/BeanImage';
 import { SpendPanel } from '../components/SpendPanel';
 import { useStore } from '../data/store';
 import { restDays, todayISO } from '../domain/format';
+import { sortRecordsNewestFirst } from '../domain/filters';
 import { BEAN_STATUSES, type BeanStatus } from '../domain/types';
 import SettingsSheet from './SettingsSheet';
 
@@ -38,6 +39,24 @@ export default function BeansPage() {
     [data.beans],
   );
 
+  const hero = useMemo(() => {
+    const bean = [...data.beans].sort((a, b) =>
+      (b.roastDate || '').localeCompare(a.roastDate || ''),
+    )[0];
+    const record = bean
+      ? sortRecordsNewestFirst(data.records.filter((item) => item.beanId === bean.id))[0]
+      : undefined;
+    return { bean, record };
+  }, [data.beans, data.records]);
+
+  const heroFlavors = (
+    hero.record && hero.record.flavorTags.length > 0
+      ? hero.record.flavorTags
+      : [hero.bean?.country, hero.bean?.process, hero.bean?.roastLevel].filter(
+          (value): value is string => Boolean(value),
+        )
+  ).slice(0, 4);
+
   return (
     <div className="page">
       <PageHeader
@@ -55,18 +74,48 @@ export default function BeansPage() {
         }
       />
 
-      <section className="home-hero" aria-label="冲煮中的手冲壶">
-        <Photo src={PHOTOS.heroBrew} alt="手冲咖啡，细水流注入滤杯" className="home-hero-photo" loading="eager" />
-        <span className="home-hero-tag">COFFEE JOURNAL</span>
-        <div className="home-hero-caption">
-          <div className="home-hero-caption-text">
-            <span className="home-hero-text">今天的豆子，慢慢喝</span>
-            <span className="home-hero-kicker">NO.391 · {today}</span>
-          </div>
-          <Link to="/records/new" className="home-hero-pin">
+      <section className="home-hero" aria-label="咖啡海报">
+        <div className="poster-left">
+          <span className="poster-brand">咖啡小计</span>
+          <p className="poster-eyebrow">Coffee &amp; Journal</p>
+          <h2 className="poster-headline">
+            {hero.bean ? hero.bean.name : '今天的豆子，慢慢喝'}
+          </h2>
+          <span className="poster-rule" aria-hidden="true" />
+          <p className="poster-copy">慢一点，让风味在光影里醒来。</p>
+          <ul className="poster-flavors">
+            {heroFlavors.length > 0 ? (
+              heroFlavors.map((tag) => <li key={tag}>{tag}</li>)
+            ) : (
+              <li>NO.391</li>
+            )}
+          </ul>
+          <Link to="/records/new" className="poster-cta">
             记一杯 ↗
           </Link>
         </div>
+        <div className="poster-arch">
+          <Photo
+            src={hero.bean && hero.bean.photo !== '' ? hero.bean.photo : PHOTOS.heroBrew}
+            alt={hero.bean ? `${hero.bean.name} 的豆子照片` : '手冲咖啡'}
+            className="poster-photo"
+            loading="eager"
+          />
+        </div>
+        <footer className="poster-foot">
+          <span>
+            {[hero.bean?.country, hero.bean?.region].filter(Boolean).join(' · ') ||
+              'COFFEE JOURNAL'}
+          </span>
+          <span>
+            {[
+              hero.bean?.process,
+              hero.bean && hero.bean.altitudeM !== null ? `${hero.bean.altitudeM} M` : null,
+            ]
+              .filter(Boolean)
+              .join(' · ') || today}
+          </span>
+        </footer>
       </section>
 
       <section className="hud-strip" aria-label="豆仓概览">
