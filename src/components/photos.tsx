@@ -51,6 +51,7 @@ export function Photo({
       alt={alt}
       className={className}
       loading={loading}
+      decoding="async"
       onError={(event) => {
         event.currentTarget.style.visibility = 'hidden';
       }}

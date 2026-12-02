@@ -475,6 +475,9 @@ button {
   align-self: stretch;
   border-radius: 999px 999px 12px 12px;
   overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 30% 0%, rgba(109, 77, 255, 0.35), transparent 62%),
+    linear-gradient(160deg, #3a4256, #1c2230);
   border: 1px solid rgba(26, 32, 40, 0.14);
   box-shadow:
     inset 0 0 0 4px rgba(255, 255, 255, 0.65),
@@ -2760,7 +2763,7 @@ button {
   position: relative;
   flex: none;
   height: 86px;
-  background: rgba(16, 18, 22, 0.3);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(16, 18, 22, 0.34));
 }
 
 .tasting-art img {
@@ -2916,10 +2919,11 @@ button {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(10, 12, 16, 0.6);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  animation: overlay-in 0.18s ease;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(109, 77, 255, 0.18), transparent 70%),
+    rgba(10, 12, 16, 0.74);
+  animation: overlay-in 0.16s ease;
+  overscroll-behavior: contain;
 }
 
 .deck-overlay-card {
@@ -2934,7 +2938,9 @@ button {
   box-shadow:
     0 30px 70px -20px rgba(0, 0, 0, 0.7),
     inset 0 0 0 1px rgba(255, 255, 255, 0.22);
-  animation: card-zoom 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  animation: card-zoom 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  will-change: transform, opacity;
+  transform: translateZ(0);
 }
 
 .deck-overlay-card .tasting-art {

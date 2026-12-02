@@ -36,7 +36,13 @@ function CardFace({
         <img
           src={record ? artOf(record.id) : DECK_ART[artIndex]}
           alt=""
-          loading="lazy"
+          width={500}
+          height={666}
+          loading={artIndex === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          onError={(event) => {
+            event.currentTarget.style.display = 'none';
+          }}
         />
         <span className="tasting-date">{record ? formatDate(record.brewedAt) : '待记录'}</span>
       </div>
@@ -119,11 +125,16 @@ export function RecordOverlay({
   onClose: () => void;
 }) {
   useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [onClose]);
 
   return (
