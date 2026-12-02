@@ -123,7 +123,7 @@ export default function BrewDetailPage() {
         {record.notes ? <p className="prose">{record.notes}</p> : null}
       </section>
 
-      <section className="card form-section">
+      <section className="card form-section tint-aqua">
         <h2>器材</h2>
         <div className="detail-grid">
           <div className="detail-row">
