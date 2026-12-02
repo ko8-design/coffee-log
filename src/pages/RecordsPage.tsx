@@ -4,6 +4,7 @@ import { EmptyState, Field, PageHeader } from '../components/ui';
 import { PourTimeline } from '../components/PourTimeline';
 import { CountryFlag } from '../components/flags';
 import { Score } from '../components/Score';
+import { toneClass, toneOfTags } from '../components/flavorTone';
 import { useStore } from '../data/store';
 import { EMPTY_RECORD_FILTERS, filterRecords, type RecordFilters } from '../domain/filters';
 import { formatDate, formatScore, paramSummary } from '../domain/format';
@@ -143,8 +144,12 @@ export default function RecordsPage() {
         <div className="list">
           {records.map((record) => {
             const bean = data.beans.find((item) => item.id === record.beanId);
+            const tone = toneClass(toneOfTags(record.flavorTags));
             return (
-              <article className="card record-card" key={record.id}>
+              <article
+                className={['card', 'record-card', tone].filter(Boolean).join(' ')}
+                key={record.id}
+              >
                 <Link to={`/records/${record.id}`} className="record-main">
                   <div className="record-head">
                     <span className="record-title">

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>网格渐变 · 纯 CSS 样张</title>
+<style>
+  :root {
+    --ink: #0b0c0e;
+    --page: #e8e9ec;
+    --white: #fdfdfe;
+    --iris: #6d4dff;
+    --aqua: #0b7a70;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Inter, -apple-system, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 48px 24px 72px;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #6b6f76;
+    margin: 0 0 20px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  h1 {
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    font-weight: 800;
+    margin: 0 0 18px;
+  }
+
+  .lede {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #565b63;
+    max-width: 46ch;
+    margin: 0 0 44px;
+  }
+  .lede code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    background: rgba(11, 12, 14, .07);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  /* ---------- 卡片骨架 ---------- */
+  .grad-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 26px;
+    aspect-ratio: 3 / 4;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, .9) inset,
+      0 18px 34px -22px rgba(16, 20, 30, .38);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .chip {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+    font-size: 17px;
+    line-height: 1;
+    background: rgba(255, 255, 255, .55);
+    backdrop-filter: blur(6px);
+    color: #1b1e24;
+  }
+  .chip svg { width: 20px; height: 20px; display: block; }
+
+  .grad-card h2 {
+    font-size: clamp(19px, 2.1vw, 24px);
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    font-weight: 800;
+    margin: 0 0 10px;
+    text-transform: uppercase;
+  }
+
+  .grad-card p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #8b9099;
+  }
+
+  .spacer { flex: 1; }
+
+  /* ---------- 渐变层：核心就这一段 ---------- */
+  .mesh::before {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    z-index: -1;
+    filter: blur(10px) saturate(1.08);
+  }
+
+  /* 1. 薄荷绿，白底卡，渐变压在下半部 */
+  .mesh-mint { background: #fbfefc; }
+  .mesh-mint::before {
+    background:
+      radial-gradient(36% 40% at 16% 96%, #17c98a 0%, rgba(23, 201, 138, 0) 66%),
+      radial-gradient(34% 38% at 62% 108%, #d8f77e 0%, rgba(216, 247, 126, 0) 64%),
+      radial-gradient(38% 44% at 88% 74%, #6ff2c8 0%, rgba(111, 242, 200, 0) 68%),
+      radial-gradient(30% 30% at 42% 70%, #c9f7a2 0%, rgba(201, 247, 162, 0) 62%),
+      radial-gradient(46% 50% at 8% 62%, #e9fbe4 0%, rgba(233, 251, 228, 0) 70%);
+  }
+  .mesh-mint p { color: #3f9b73; }
+
+  /* 2. 全幅蓝绿 */
+  .mesh-lagoon { background: #ecfdf9; }
+  .mesh-lagoon::before {
+    background:
+      radial-gradient(44% 46% at 78% 10%, #9be8ff 0%, rgba(155, 232, 255, 0) 68%),
+      radial-gradient(52% 54% at 88% 92%, #22d3a5 0%, rgba(34, 211, 165, 0) 70%),
+      radial-gradient(50% 54% at 10% 18%, #eafcff 0%, rgba(234, 252, 255, 0) 72%),
+      radial-gradient(46% 50% at 34% 78%, #4ec5f7 0%, rgba(78, 197, 247, 0) 70%),
+      radial-gradient(60% 60% at 50% 50%, #d9fbf6 0%, rgba(217, 251, 246, 0) 74%);
+  }
+  .mesh-lagoon p { color: #2b8a9b; }
+
+  /* 3. 品红 / 樱粉 */
+  .mesh-orchid { background: #fff6fb; }
+  .mesh-orchid::before {
+    background:
+      radial-gradient(42% 44% at 24% 8%, #f7b6ff 0%, rgba(247, 182, 255, 0) 68%),
+      radial-gradient(48% 50% at 92% 30%, #ff7bb8 0%, rgba(255, 123, 184, 0) 68%),
+      radial-gradient(44% 48% at 16% 84%, #ffd3e6 0%, rgba(255, 211, 230, 0) 70%),
+      radial-gradient(50% 54% at 78% 96%, #d78cff 0%, rgba(215, 140, 255, 0) 70%),
+      radial-gradient(56% 56% at 50% 56%, #ffeaf4 0%, rgba(255, 234, 244, 0) 74%);
+  }
+  .mesh-orchid p { color: #b4508c; }
+
+  /* 4. 你的靛紫 + 水青 */
+  .mesh-brand { background: #f6f7ff; }
+  .mesh-brand::before {
+    background:
+      radial-gradient(44% 46% at 18% 12%, #cfc4ff 0%, rgba(207, 196, 255, 0) 68%),
+      radial-gradient(46% 50% at 90% 26%, #7b5cff 0%, rgba(123, 92, 255, 0) 64%),
+      radial-gradient(38% 40% at 6% 58%, #d9d2ff 0%, rgba(217, 210, 255, 0) 66%),
+      radial-gradient(50% 54% at 20% 92%, #14b8a6 0%, rgba(20, 184, 166, 0) 70%),
+      radial-gradient(44% 46% at 86% 94%, #a5f3ea 0%, rgba(165, 243, 234, 0) 70%),
+      radial-gradient(60% 60% at 54% 58%, #eef0ff 0%, rgba(238, 240, 255, 0) 74%);
+  }
+  .mesh-brand p { color: #5433e8; }
+
+  /* ---------- 图标底色：跟卡片主色走 ---------- */
+  .mesh-mint .chip { background: rgba(163, 240, 196, .5); color: #0f6b4a; }
+  .mesh-lagoon .chip { background: rgba(147, 226, 255, .5); color: #0f5f73; }
+  .mesh-orchid .chip { background: rgba(246, 190, 240, .5); color: #8a2a63; }
+  .mesh-brand .chip { background: rgba(197, 187, 255, .5); color: #3b22b8; }
+
+  /* 5. 暗色版，验证同一套写法 */
+  .mesh-night {
+    background: #0e1016;
+    color: #f4f6fb;
+    box-shadow: 0 18px 34px -22px rgba(0, 0, 0, .8);
+  }
+  .mesh-night .chip { background: rgba(255, 255, 255, .1); color: #eef1ff; }
+  .mesh-night p { color: #9aa6c4; }
+  .mesh-night::before {
+    filter: blur(26px) saturate(1.15);
+    background:
+      radial-gradient(42% 44% at 20% 16%, #5433e8 0%, rgba(84, 51, 232, 0) 66%),
+      radial-gradient(40% 42% at 88% 22%, #0b7a70 0%, rgba(11, 122, 112, 0) 66%),
+      radial-gradient(50% 54% at 30% 96%, #2f6fe0 0%, rgba(47, 111, 224, 0) 70%),
+      radial-gradient(46% 50% at 92% 84%, #b21f6b 0%, rgba(178, 31, 107, 0) 70%);
+  }
+
+  /* ---------- 代码说明 ---------- */
+  .note {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .note-card {
+    background: rgba(253, 253, 254, .72);
+    border: 1px solid rgba(11, 12, 14, .07);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .note-card h3 {
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #6b6f76;
+    margin: 0 0 10px;
+    font-weight: 600;
+  }
+  .note-card p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #3d434b; }
+  pre {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #2a3038;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  pre .k { color: var(--iris); }
+  pre .c { color: #8d949e; }
+
+  @media (max-width: 560px) {
+    body { padding: 30px 16px 56px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grad-card { border-radius: 20px; padding: 16px 14px; }
+    .chip { width: 32px; height: 32px; border-radius: 9px; margin-bottom: 14px; }
+    .chip svg { width: 16px; height: 16px; }
+    .grad-card h2 { font-size: 15px; letter-spacing: -.01em; }
+    .grad-card p { font-size: 11.5px; }
+    .note { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">CSS only · no plugin</p>
+    <h1>不用 Figma<br />的网格渐变</h1>
+    <p class="lede">
+      下面这些卡片没有一张图片、没有插件、没有导出 PNG。全部由几层
+      <code>radial-gradient()</code> 叠加后在伪元素上做一次模糊完成，浏览器里实时渲染，
+      改一个色值就换一套配色。
+    </p>
+
+    <div class="grid">
+      <a class="grad-card mesh mesh-mint" href="#">
+        <span class="chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M8.4 12.9c1.6-1.1 5.6-1.1 7.2 0"/></svg>
+        </span>
+        <h2>Gradient Card<br />Design</h2>
+        <p>This is a text with a subtitle</p>
+        <div class="spacer"></div>
+      </a>
+
+      <a class="grad-card mesh mesh-lagoon" href="#">
+        <span class="chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 4 0"/><path d="M4 10c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 4 0"/></svg>
+        </span>
+        <h2>Gradient Card<br />Design</h2>
+        <p>This is a text with a subtitle</p>
+        <div class="spacer"></div>
+      </a>
+
+      <a class="grad-card mesh mesh-orchid" href="#">
+        <span class="chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M9.2 14.4c.9 1.1 2.6 1.1 3.5 0"/><circle cx="9.4" cy="9.8" r=".9" fill="currentColor" stroke="none"/><circle cx="14.6" cy="9.8" r=".9" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <h2>Gradient Card<br />Design</h2>
+        <p>This is a text with a subtitle</p>
+        <div class="spacer"></div>
+      </a>
+
+      <a class="grad-card mesh mesh-brand" href="#">
+        <span class="chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5" ry="7.4" transform="rotate(-31 12 12)"/><path d="M9.4 6.9c1.9 2.2 4.1 7.6 5.2 10.4"/></svg>
+        </span>
+        <h2>靛紫 · 水青<br />同一套写法</h2>
+        <p>咖啡小计的现有配色，直接灌进去</p>
+        <div class="spacer"></div>
+      </a>
+
+      <a class="grad-card mesh mesh-night" href="#">
+        <span class="chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.6 8.6 0 1 0 10.4 10.4z"/></svg>
+        </span>
+        <h2>Dark<br />Version</h2>
+        <p>同一组径向渐变，换底色即可</p>
+        <div class="spacer"></div>
+      </a>
+    </div>
+
+    <section class="note">
+      <div class="note-card">
+        <h3>原理</h3>
+        <p>
+          一张卡片 = 一个伪元素 <code>::before</code>，铺 4～6 个偏离中心的径向渐变，
+          每个色团在 60%～70% 处淡出到全透明，再对整层做 10px 模糊。
+          色团重叠处自动混色，这就是 Figma 网格渐变的观感来源。
+        </p>
+      </div>
+      <div class="note-card">
+        <h3>关键写法</h3>
+        <pre><span class="c">/* 色团必须淡出到同色 alpha 0，不能是 transparent */</span>
+<span class="k">background:</span>
+  radial-gradient(44% 46% at 18% 12%,
+    #cfc4ff 0%, rgba(207,196,255,0) 68%),
+  radial-gradient(46% 50% at 90% 26%,
+    #6d4dff 0%, rgba(109,77,255,0) 66%),
+  …;
+<span class="k">filter:</span> blur(10px) saturate(1.08);</pre>
+        <p style="margin-top:10px">
+          用 <code>transparent</code> 会在中途发灰，必须写同色带 0 alpha 的 <code>rgba()</code>。
+        </p>
+      </div>
+      <div class="note-card">
+        <h3>代价</h3>
+        <p>
+          每张卡一次模糊合成，手机上 5 张以内基本无感；一屏几十张就要用静态图代替。
+          渐变色不参与文字对比度计算，标题压在色团上时需要自己验一遍对比度。
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

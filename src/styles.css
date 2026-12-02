@@ -2348,3 +2348,121 @@ button {
   font-weight: 700;
   color: var(--muted);
 }
+
+/* ── 风味笔记底色 ─────────────────────── */
+
+.tone-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.tone-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tone-bg);
+  pointer-events: none;
+}
+
+/* 列表里只留一层薄色，读起来还是卡片 */
+.record-card.tone-surface::before {
+  opacity: 0.55;
+}
+
+/* 详情页的品鉴区作为整块色面 */
+.taste-panel.tone-surface::before {
+  opacity: 0.82;
+  filter: blur(14px) saturate(1.04);
+}
+
+.tone-floral {
+  --tone-bg:
+    radial-gradient(44% 46% at 16% 10%, #e9dfff 0%, rgba(233, 223, 255, 0) 68%),
+    radial-gradient(46% 50% at 92% 24%, #b9a3ff 0%, rgba(185, 163, 255, 0) 66%),
+    radial-gradient(50% 52% at 22% 96%, #f2eaff 0%, rgba(242, 234, 255, 0) 70%),
+    radial-gradient(44% 46% at 88% 92%, #cbb8ff 0%, rgba(203, 184, 255, 0) 70%),
+    #f6f2ff;
+}
+
+.tone-jasmine {
+  --tone-bg:
+    radial-gradient(44% 46% at 18% 12%, #f2fffb 0%, rgba(242, 255, 251, 0) 68%),
+    radial-gradient(46% 50% at 90% 22%, #a9f0dc 0%, rgba(169, 240, 220, 0) 66%),
+    radial-gradient(50% 52% at 24% 94%, #d6fbf0 0%, rgba(214, 251, 240, 0) 70%),
+    radial-gradient(44% 46% at 86% 90%, #c2f5e6 0%, rgba(194, 245, 230, 0) 70%),
+    #f4fffc;
+}
+
+.tone-citrus {
+  --tone-bg:
+    radial-gradient(44% 46% at 16% 12%, #f4ffe2 0%, rgba(244, 255, 226, 0) 68%),
+    radial-gradient(46% 50% at 90% 24%, #cdf06a 0%, rgba(205, 240, 106, 0) 66%),
+    radial-gradient(50% 52% at 20% 94%, #d9f9c4 0%, rgba(217, 249, 196, 0) 70%),
+    radial-gradient(44% 46% at 88% 92%, #b8f0a2 0%, rgba(184, 240, 162, 0) 70%),
+    #f8ffe9;
+}
+
+.tone-berry {
+  --tone-bg:
+    radial-gradient(44% 46% at 16% 10%, #ffe4ef 0%, rgba(255, 228, 239, 0) 68%),
+    radial-gradient(46% 50% at 92% 22%, #ff9bc2 0%, rgba(255, 155, 194, 0) 66%),
+    radial-gradient(50% 52% at 22% 96%, #ffd3e4 0%, rgba(255, 211, 228, 0) 70%),
+    radial-gradient(44% 46% at 86% 90%, #f0b8ff 0%, rgba(240, 184, 255, 0) 70%),
+    #fff3f8;
+}
+
+.tone-grape {
+  --tone-bg:
+    radial-gradient(44% 46% at 18% 12%, #e3dcff 0%, rgba(227, 220, 255, 0) 68%),
+    radial-gradient(46% 50% at 92% 22%, #8c78ff 0%, rgba(140, 120, 255, 0) 64%),
+    radial-gradient(50% 52% at 20% 94%, #d0c4ff 0%, rgba(208, 196, 255, 0) 70%),
+    radial-gradient(44% 46% at 88% 92%, #a99bff 0%, rgba(169, 155, 255, 0) 70%),
+    #f2eeff;
+}
+
+.tone-tropical {
+  --tone-bg:
+    radial-gradient(44% 46% at 18% 10%, #e4fff9 0%, rgba(228, 255, 249, 0) 68%),
+    radial-gradient(46% 50% at 90% 20%, #4fe0c8 0%, rgba(79, 224, 200, 0) 64%),
+    radial-gradient(50% 52% at 22% 94%, #b6f6d6 0%, rgba(182, 246, 214, 0) 70%),
+    radial-gradient(44% 46% at 88% 92%, #8ee9ff 0%, rgba(142, 233, 255, 0) 70%),
+    #eafffb;
+}
+
+.tone-honey {
+  --tone-bg:
+    radial-gradient(44% 46% at 16% 12%, #fffdf4 0%, rgba(255, 253, 244, 0) 68%),
+    radial-gradient(46% 50% at 92% 22%, #eee2c2 0%, rgba(238, 226, 194, 0) 66%),
+    radial-gradient(50% 52% at 22% 96%, #f7f1dd 0%, rgba(247, 241, 221, 0) 70%),
+    radial-gradient(44% 46% at 86% 90%, #ece2f2 0%, rgba(236, 226, 242, 0) 70%),
+    #fffdf6;
+}
+
+.tone-blacktea {
+  --tone-bg:
+    radial-gradient(44% 46% at 18% 10%, #ffeef4 0%, rgba(255, 238, 244, 0) 68%),
+    radial-gradient(46% 50% at 92% 22%, #d98aa8 0%, rgba(217, 138, 168, 0) 66%),
+    radial-gradient(50% 52% at 20% 94%, #f3d8e4 0%, rgba(243, 216, 228, 0) 70%),
+    radial-gradient(44% 46% at 88% 92%, #e2b6c8 0%, rgba(226, 182, 200, 0) 70%),
+    #fdf3f7;
+}
+
+.tone-cocoa {
+  --tone-bg:
+    radial-gradient(44% 46% at 16% 10%, #f4e8f2 0%, rgba(244, 232, 242, 0) 66%),
+    radial-gradient(46% 50% at 92% 22%, #b2839f 0%, rgba(178, 131, 159, 0) 62%),
+    radial-gradient(50% 52% at 22% 94%, #dcc3d6 0%, rgba(220, 195, 214, 0) 70%),
+    radial-gradient(44% 46% at 86% 90%, #c6a3ba 0%, rgba(198, 163, 186, 0) 68%),
+    #f7edf4;
+}
+
+.tone-smoky {
+  --tone-bg:
+    radial-gradient(44% 46% at 18% 10%, #e9edf5 0%, rgba(233, 237, 245, 0) 68%),
+    radial-gradient(46% 50% at 92% 22%, #94a5c2 0%, rgba(148, 165, 194, 0) 66%),
+    radial-gradient(50% 52% at 22% 94%, #ccd5e4 0%, rgba(204, 213, 228, 0) 70%),
+    radial-gradient(44% 46% at 86% 92%, #aab8cf 0%, rgba(170, 184, 207, 0) 70%),
+    #eff2f8;
+}

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>风味笔记 · 十个底色</title>
+<style>
+  :root {
+    --ink: #0d1016;
+    --page: #e8e9ec;
+    --white: #fdfdfe;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Inter, -apple-system, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 52px 24px 80px;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #6b6f76;
+    margin: 0 0 20px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+
+  h1 {
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    font-weight: 800;
+    margin: 0 0 16px;
+  }
+
+  .lede {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #565b63;
+    max-width: 48ch;
+    margin: 0 0 40px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
+  }
+
+  /* ---------------- 笔记卡 ---------------- */
+  .note {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+    padding: 20px 20px 18px;
+    border-radius: 22px;
+    color: var(--ink);
+    background: var(--white);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, .75) inset,
+      0 16px 30px -20px rgba(14, 18, 28, .42);
+  }
+
+  .note::before {
+    content: "";
+    position: absolute;
+    inset: -28%;
+    z-index: -1;
+    filter: blur(16px) saturate(1.06);
+  }
+
+  .note-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    padding: 5px 11px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .58);
+    color: var(--tint);
+    backdrop-filter: blur(6px);
+  }
+
+  .score {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .score small { font-size: 10px; font-weight: 600; opacity: .55; margin-left: 2px; }
+
+  .note h2 {
+    font-size: 21px;
+    line-height: 1.16;
+    letter-spacing: -.015em;
+    font-weight: 800;
+    margin: 0 0 5px;
+  }
+
+  .roaster {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: rgba(13, 16, 22, .58);
+    margin: 0 0 16px;
+  }
+
+  .quote {
+    font-size: 13.5px;
+    line-height: 1.6;
+    letter-spacing: .005em;
+    color: rgba(13, 16, 22, .84);
+    margin: 0;
+    flex: 1;
+  }
+
+  .note-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: .04em;
+    color: rgba(13, 16, 22, .56);
+    padding-top: 14px;
+  }
+
+  /* ---------------- 十个底色 ---------------- */
+  .f-floral { --tint: #5b3fd8; }
+  .f-floral::before {
+    background:
+      radial-gradient(44% 46% at 16% 10%, #e9dfff 0%, rgba(233, 223, 255, 0) 68%),
+      radial-gradient(46% 50% at 92% 24%, #b9a3ff 0%, rgba(185, 163, 255, 0) 66%),
+      radial-gradient(50% 52% at 22% 96%, #f2eaff 0%, rgba(242, 234, 255, 0) 70%),
+      radial-gradient(44% 46% at 88% 92%, #cbb8ff 0%, rgba(203, 184, 255, 0) 70%),
+      #f6f2ff;
+  }
+
+  .f-jasmine { --tint: #0b7a70; }
+  .f-jasmine::before {
+    background:
+      radial-gradient(44% 46% at 18% 12%, #f2fffb 0%, rgba(242, 255, 251, 0) 68%),
+      radial-gradient(46% 50% at 90% 22%, #a9f0dc 0%, rgba(169, 240, 220, 0) 66%),
+      radial-gradient(50% 52% at 24% 94%, #d6fbf0 0%, rgba(214, 251, 240, 0) 70%),
+      radial-gradient(44% 46% at 86% 90%, #c2f5e6 0%, rgba(194, 245, 230, 0) 70%),
+      #f4fffc;
+  }
+
+  .f-citrus { --tint: #4c7a00; }
+  .f-citrus::before {
+    background:
+      radial-gradient(44% 46% at 16% 12%, #f4ffe2 0%, rgba(244, 255, 226, 0) 68%),
+      radial-gradient(46% 50% at 90% 24%, #cdf06a 0%, rgba(205, 240, 106, 0) 66%),
+      radial-gradient(50% 52% at 20% 94%, #d9f9c4 0%, rgba(217, 249, 196, 0) 70%),
+      radial-gradient(44% 46% at 88% 92%, #b8f0a2 0%, rgba(184, 240, 162, 0) 70%),
+      #f8ffe9;
+  }
+
+  .f-berry { --tint: #a3175c; }
+  .f-berry::before {
+    background:
+      radial-gradient(44% 46% at 16% 10%, #ffe4ef 0%, rgba(255, 228, 239, 0) 68%),
+      radial-gradient(46% 50% at 92% 22%, #ff9bc2 0%, rgba(255, 155, 194, 0) 66%),
+      radial-gradient(50% 52% at 22% 96%, #ffd3e4 0%, rgba(255, 211, 228, 0) 70%),
+      radial-gradient(44% 46% at 86% 90%, #f0b8ff 0%, rgba(240, 184, 255, 0) 70%),
+      #fff3f8;
+  }
+
+  .f-grape { --tint: #3b22b8; }
+  .f-grape::before {
+    background:
+      radial-gradient(44% 46% at 18% 12%, #e3dcff 0%, rgba(227, 220, 255, 0) 68%),
+      radial-gradient(46% 50% at 92% 22%, #8c78ff 0%, rgba(140, 120, 255, 0) 64%),
+      radial-gradient(50% 52% at 20% 94%, #d0c4ff 0%, rgba(208, 196, 255, 0) 70%),
+      radial-gradient(44% 46% at 88% 92%, #a99bff 0%, rgba(169, 155, 255, 0) 70%),
+      #f2eeff;
+  }
+
+  .f-tropical { --tint: #0a6f74; }
+  .f-tropical::before {
+    background:
+      radial-gradient(44% 46% at 18% 10%, #e4fff9 0%, rgba(228, 255, 249, 0) 68%),
+      radial-gradient(46% 50% at 90% 20%, #4fe0c8 0%, rgba(79, 224, 200, 0) 64%),
+      radial-gradient(50% 52% at 22% 94%, #b6f6d6 0%, rgba(182, 246, 214, 0) 70%),
+      radial-gradient(44% 46% at 88% 92%, #8ee9ff 0%, rgba(142, 233, 255, 0) 70%),
+      #eafffb;
+  }
+
+  .f-honey { --tint: #6f5f2c; }
+  .f-honey::before {
+    background:
+      radial-gradient(44% 46% at 16% 12%, #fffdf4 0%, rgba(255, 253, 244, 0) 68%),
+      radial-gradient(46% 50% at 92% 22%, #eee2c2 0%, rgba(238, 226, 194, 0) 66%),
+      radial-gradient(50% 52% at 22% 96%, #f7f1dd 0%, rgba(247, 241, 221, 0) 70%),
+      radial-gradient(44% 46% at 86% 90%, #ece2f2 0%, rgba(236, 226, 242, 0) 70%),
+      #fffdf6;
+  }
+
+  .f-blacktea { --tint: #8a2a4f; }
+  .f-blacktea::before {
+    background:
+      radial-gradient(44% 46% at 18% 10%, #ffeef4 0%, rgba(255, 238, 244, 0) 68%),
+      radial-gradient(46% 50% at 92% 22%, #d98aa8 0%, rgba(217, 138, 168, 0) 66%),
+      radial-gradient(50% 52% at 20% 94%, #f3d8e4 0%, rgba(243, 216, 228, 0) 70%),
+      radial-gradient(44% 46% at 88% 92%, #e2b6c8 0%, rgba(226, 182, 200, 0) 70%),
+      #fdf3f7;
+  }
+
+  .f-cocoa { --tint: #5a3350; }
+  .f-cocoa::before {
+    background:
+      radial-gradient(44% 46% at 16% 10%, #f4e8f2 0%, rgba(244, 232, 242, 0) 66%),
+      radial-gradient(46% 50% at 92% 22%, #b2839f 0%, rgba(178, 131, 159, 0) 62%),
+      radial-gradient(50% 52% at 22% 94%, #dcc3d6 0%, rgba(220, 195, 214, 0) 70%),
+      radial-gradient(44% 46% at 86% 90%, #c6a3ba 0%, rgba(198, 163, 186, 0) 68%),
+      #f7edf4;
+  }
+
+  .f-smoky { --tint: #33465e; }
+  .f-smoky::before {
+    background:
+      radial-gradient(44% 46% at 18% 10%, #eef1f7 0%, rgba(238, 241, 247, 0) 68%),
+      radial-gradient(46% 50% at 92% 22%, #a3b1c9 0%, rgba(163, 177, 201, 0) 66%),
+      radial-gradient(50% 52% at 22% 94%, #d5dbe8 0%, rgba(213, 219, 232, 0) 70%),
+      radial-gradient(44% 46% at 86% 92%, #b8c3d8 0%, rgba(184, 195, 216, 0) 70%),
+      #f4f6fa;
+  }
+
+  /* ---------------- 脚注 ---------------- */
+  .foot {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .foot div {
+    background: rgba(253, 253, 254, .7);
+    border: 1px solid rgba(13, 16, 22, .07);
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #3d434b;
+  }
+  .foot b { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6b6f76; margin-bottom: 8px; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    body { padding: 30px 16px 56px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .note { border-radius: 18px; padding: 14px 14px 12px; min-height: 0; }
+    .note h2 { font-size: 15px; }
+    .roaster { font-size: 10px; margin-bottom: 10px; }
+    .quote { font-size: 11.5px; }
+    .score { font-size: 16px; }
+    .pill { font-size: 10.5px; padding: 4px 9px; }
+    .note-foot { font-size: 8.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">flavour notes · 10 ways</p>
+    <h1>风味笔记的十种底色</h1>
+    <p class="lede">
+      每一张都是纯 CSS 网格渐变，没有图片。标签决定底色：花香是薰衣草、柑橘是青柠、莓果是树莓粉，
+      十种都压在浅色区间，所以标题和笔记正文仍然用深墨色，不用为对比度再叠一层白。
+    </p>
+
+    <div class="grid">
+      <article class="note f-floral">
+        <div class="note-top"><span class="pill">花香</span><span class="score">8.6<small>分</small></span></div>
+        <h2>耶加雪菲 科契尔</h2>
+        <p class="roaster">晨光烘焙 · 水洗 · 浅烘</p>
+        <p class="quote">「白花和柠檬草，温度降下来之后才浮出蜂蜜的甜，尾巴很干净。」</p>
+        <div class="note-foot"><span>15g / 240g · 92°C</span><span>12.01</span></div>
+      </article>
+
+      <article class="note f-jasmine">
+        <div class="note-top"><span class="pill">茉莉</span><span class="score">8.2<small>分</small></span></div>
+        <h2>翡翠庄园 绿标</h2>
+        <p class="roaster">南屿咖啡 · 日晒 · 浅烘</p>
+        <p class="quote">「茉莉花香很直白，中段有白桃，低温像凉掉的冰糖水。」</p>
+        <div class="note-foot"><span>15g / 250g · 93°C</span><span>12.03</span></div>
+      </article>
+
+      <article class="note f-citrus">
+        <div class="note-top"><span class="pill">柑橘</span><span class="score">8.0<small>分</small></span></div>
+        <h2>肯尼亚 涅里</h2>
+        <p class="roaster">铁手烘焙 · 水洗 · 浅中烘</p>
+        <p class="quote">「青柠皮和西柚，酸质很立，像在嚼一颗没熟的橘子。」</p>
+        <div class="note-foot"><span>16g / 240g · 91°C</span><span>12.05</span></div>
+      </article>
+
+      <article class="note f-berry">
+        <div class="note-top"><span class="pill">莓果</span><span class="score">8.9<small>分</small></span></div>
+        <h2>卢旺达 基伍湖</h2>
+        <p class="roaster">晨光烘焙 · 水洗 · 浅烘</p>
+        <p class="quote">「红醋栗和覆盆子，酸甜像果酱，凉了以后更像冰镇莓果茶。」</p>
+        <div class="note-foot"><span>15g / 240g · 92°C</span><span>12.07</span></div>
+      </article>
+
+      <article class="note f-grape">
+        <div class="note-top"><span class="pill">葡萄</span><span class="score">8.4<small>分</small></span></div>
+        <h2>哥伦比亚 天堂庄园</h2>
+        <p class="roaster">南洋烘焙 · 厌氧日晒 · 浅中烘</p>
+        <p class="quote">「紫葡萄和一点点肉桂，甜感很集中，像喝了一口淡红酒。」</p>
+        <div class="note-foot"><span>15g / 230g · 90°C</span><span>12.09</span></div>
+      </article>
+
+      <article class="note f-tropical">
+        <div class="note-top"><span class="pill">热带水果</span><span class="score">8.7<small>分</small></span></div>
+        <h2>哥斯达黎加 塔拉珠</h2>
+        <p class="roaster">南屿咖啡 · 蜜处理 · 浅烘</p>
+        <p class="quote">「菠萝和番石榴，发酵感刚好卡在果汁和酒之间。」</p>
+        <div class="note-foot"><span>15g / 240g · 92°C</span><span>12.11</span></div>
+      </article>
+
+      <article class="note f-honey">
+        <div class="note-top"><span class="pill">蜂蜜</span><span class="score">8.1<small>分</small></span></div>
+        <h2>巴西 喜拉多</h2>
+        <p class="roaster">铁手烘焙 · 半日晒 · 中烘</p>
+        <p class="quote">「洋槐蜜的甜，坚果收尾，不抢戏，做奶咖应该很稳。」</p>
+        <div class="note-foot"><span>16g / 240g · 90°C</span><span>12.13</span></div>
+      </article>
+
+      <article class="note f-blacktea">
+        <div class="note-top"><span class="pill">红茶</span><span class="score">8.3<small>分</small></span></div>
+        <h2>云南 保山</h2>
+        <p class="roaster">山雾烘焙 · 水洗 · 中烘</p>
+        <p class="quote">「大叶种的茶感，中温之后是伯爵红茶的佛手柑皮。」</p>
+        <div class="note-foot"><span>15g / 250g · 91°C</span><span>12.15</span></div>
+      </article>
+
+      <article class="note f-cocoa">
+        <div class="note-top"><span class="pill">可可</span><span class="score">8.5<small>分</small></span></div>
+        <h2>危地马拉 安提瓜</h2>
+        <p class="roaster">山雾烘焙 · 水洗 · 中深烘</p>
+        <p class="quote">「70% 黑巧，带一点橙皮屑的苦甜，body 很厚。」</p>
+        <div class="note-foot"><span>16g / 230g · 89°C</span><span>12.17</span></div>
+      </article>
+
+      <article class="note f-smoky">
+        <div class="note-top"><span class="pill">烟熏</span><span class="score">7.8<small>分</small></span></div>
+        <h2>苏门答腊 曼特宁</h2>
+        <p class="roaster">铁手烘焙 · 湿刨 · 深烘</p>
+        <p class="quote">「雪松和烟草，苦味干净，雨天喝刚好。」</p>
+        <div class="note-foot"><span>16g / 220g · 88°C</span><span>12.19</span></div>
+      </article>
+    </div>
+
+    <section class="foot">
+      <div>
+        <b>怎么读这十张</b>
+        标签在左上角，分数在右上角，底色就是这套方案里给这个风味标签的颜色。挑中哪几张，我就把它们写进正式样式。
+      </div>
+      <div>
+        <b>为什么都这么浅</b>
+        底色是笔记卡的地，不是海报。全部控制在浅色区间，标题和正文保持深墨色，手机上直接读，不用再压一层白玻璃。
+      </div>
+      <div>
+        <b>自定义标签怎么办</b>
+        预设的 18 个老标签各有颜色；自己输入的新标签按字的哈希取一个，同一杯每次都是同一个颜色。
+      </div>
+    </section>
+  </main>
+</body>
+</html>

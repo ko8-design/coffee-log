@@ -4,6 +4,7 @@ import { BrewShareButton } from '../components/ShareButtons';
 import { PourTimeline } from '../components/PourTimeline';
 import { CountryFlag } from '../components/flags';
 import { Score } from '../components/Score';
+import { toneClass, toneOfTags } from '../components/flavorTone';
 import { useStore } from '../data/store';
 import { formatDate, formatDuration, formatScore } from '../domain/format';
 import { totalOf } from '../domain/scoring';
@@ -34,6 +35,7 @@ export default function BrewDetailPage() {
 
   const bean = data.beans.find((item) => item.id === record.beanId);
   const total = totalOf(record);
+  const tasteTone = toneClass(toneOfTags(record.flavorTags));
   const equipmentName = (equipmentId: string | null): string => {
     if (!equipmentId) return '—';
     const item = data.equipment.find((entry) => entry.id === equipmentId);
@@ -147,7 +149,9 @@ export default function BrewDetailPage() {
         </div>
       </section>
 
-      <section className="card form-section">
+      <section
+        className={['card', 'form-section', 'taste-panel', tasteTone].filter(Boolean).join(' ')}
+      >
         <h2>品鉴</h2>
         <div className="detail-grid">
           <div className="detail-row">
