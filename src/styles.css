@@ -3078,3 +3078,157 @@ button {
     transform: scale(0.86) translateY(16px);
   }
 }
+
+/* ── 不规则版式 ───────────────────────── */
+
+/* 卡片不再共用一套圆角：四个角各自成对，方向交替 */
+.home-hero {
+  border-radius: 40px 22px 36px 20px;
+  margin-left: -10px;
+  margin-right: 8px;
+}
+
+.hud-strip {
+  grid-template-columns: 1.18fr 0.95fr 1.02fr 0.85fr;
+  align-items: start;
+}
+
+.hud-stat:nth-child(1) {
+  border-radius: 26px 14px 26px 14px;
+}
+
+.hud-stat:nth-child(2) {
+  border-radius: 12px 26px 12px 24px;
+  margin-top: 10px;
+}
+
+.hud-stat:nth-child(3) {
+  border-radius: 24px 12px 26px 16px;
+  margin-top: 2px;
+}
+
+.hud-stat:nth-child(4) {
+  border-radius: 12px 24px 14px 26px;
+  margin-top: 14px;
+}
+
+.map-panel {
+  margin-left: 8px;
+  margin-right: 32px;
+  border-radius: 34px 18px 30px 24px;
+}
+
+.spend-panel {
+  margin-left: 24px;
+  margin-right: 6px;
+  border-radius: 20px 36px 24px 32px;
+}
+
+/* 列表卡片交替错位，同屏不再是一条笔直的边 */
+.list > .bean-card:nth-child(4n + 1) {
+  border-radius: 28px 16px 26px 18px;
+}
+
+.list > .bean-card:nth-child(4n + 2) {
+  margin-left: 12px;
+  margin-right: -4px;
+  border-radius: 16px 28px 18px 26px;
+}
+
+.list > .bean-card:nth-child(4n + 3) {
+  margin-right: 14px;
+  border-radius: 30px 20px 22px 30px;
+}
+
+.list > .bean-card:nth-child(4n + 4) {
+  margin-left: 8px;
+  border-radius: 18px 26px 28px 16px;
+}
+
+.list > .record-card:nth-child(2n + 1) {
+  border-radius: 26px 16px 24px 18px;
+}
+
+.list > .record-card:nth-child(2n) {
+  margin-left: 10px;
+  border-radius: 16px 26px 18px 24px;
+}
+
+.list > .score-card:nth-child(2n + 1) {
+  border-radius: 30px 18px 26px 20px;
+}
+
+.list > .score-card:nth-child(2n) {
+  margin-left: 10px;
+  border-radius: 18px 30px 20px 26px;
+}
+
+.list > .equip-card:nth-child(2n) {
+  margin-left: 10px;
+  border-radius: 16px 26px 18px 24px;
+}
+
+.filter-panel {
+  border-radius: 26px 18px 30px 14px;
+}
+
+.page > .form-section:nth-of-type(odd) {
+  border-radius: 30px 18px 26px 20px;
+}
+
+.page > .form-section:nth-of-type(even) {
+  border-radius: 18px 30px 20px 26px;
+}
+
+.info-card {
+  border-radius: 34px 20px 30px 22px;
+}
+
+.summary-strip {
+  border-radius: 18px 30px 18px 30px;
+}
+
+.timeline-row {
+  border-radius: 22px 14px 22px 14px;
+}
+
+.timeline-row:nth-child(2n) {
+  margin-left: 10px;
+  border-radius: 14px 22px 14px 22px;
+}
+
+/* 顶部按钮组也带一点手摆感 */
+.page-actions .btn {
+  border-radius: 16px 13px 16px 13px;
+}
+
+.segmented {
+  border-radius: 22px 18px 22px 18px;
+}
+
+/* 窄屏收一下，别让错落变成拥挤 */
+@media (max-width: 360px) {
+  .segmented button {
+    padding: 8px 6px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .bean-card {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .bean-thumb {
+    width: 70px;
+    height: 70px;
+  }
+
+  .bean-card-head h2 {
+    font-size: 16px;
+  }
+
+  .map-panel {
+    margin-right: 18px;
+  }
+}
