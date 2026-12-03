@@ -4,22 +4,10 @@ export interface VividTone {
 }
 
 export const VIVID_TONES: VividTone[] = [
-  {
-    name: 'orchid',
-    bg: 'linear-gradient(155deg, #d653be 0%, #c936ae 55%, #8e0e60 100%)',
-  },
-  {
-    name: 'periwinkle',
-    bg: 'linear-gradient(155deg, #857cf0 0%, #6e63d6 55%, #4a3fb0 100%)',
-  },
-  {
-    name: 'lime',
-    bg: 'linear-gradient(155deg, #a9c93f 0%, #7e9c25 55%, #4f640f 100%)',
-  },
-  {
-    name: 'sun',
-    bg: 'linear-gradient(155deg, #e0a52f 0%, #b47c12 55%, #77500a 100%)',
-  },
+  { name: 'orchid', bg: '#c936ae' },
+  { name: 'periwinkle', bg: '#6e63d6' },
+  { name: 'lime', bg: '#7e9c25' },
+  { name: 'sun', bg: '#b47c12' },
 ];
 
 function hash(text: string): number {

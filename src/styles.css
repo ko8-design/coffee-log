@@ -85,13 +85,8 @@ body {
   font-size: 15px;
   line-height: 1.55;
   color: var(--ink);
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(70% 38% at 8% -6%, rgba(157, 150, 255, 0.3), transparent 60%),
-    radial-gradient(58% 34% at 96% -2%, rgba(250, 199, 90, 0.26), transparent 58%),
-    radial-gradient(52% 38% at 90% 82%, rgba(201, 54, 174, 0.16), transparent 60%),
-    radial-gradient(46% 34% at 0% 96%, rgba(190, 218, 98, 0.28), transparent 60%);
-  background-attachment: fixed;
+  background-color: #ffffff;
+  background-image: none;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -265,7 +260,7 @@ button {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #c936ae, var(--iris-deep));
+  background: #c936ae;
   color: #fff5fd;
   border-color: rgba(255, 255, 255, 0.4);
   box-shadow:
@@ -275,7 +270,7 @@ button {
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #d653be, #8e0e60);
+  background: #a3126f;
 }
 
 .btn-ghost {
@@ -336,8 +331,8 @@ button {
 
 .card {
   position: relative;
-  background: linear-gradient(180deg, #ffffff, #f3f5f8);
-  border: 1px solid rgba(26, 32, 40, 0.07);
+  background: var(--lav);
+  border: 1px solid rgba(42, 11, 36, 0.08);
   border-radius: var(--radius);
   box-shadow: var(--shadow-object), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
@@ -724,8 +719,8 @@ button {
 }
 
 .segmented button.active {
-  background: linear-gradient(180deg, #fcfdfe, #f1f4f7);
-  color: var(--ink);
+  background: var(--orchid);
+  color: #fff;
   font-weight: 800;
   box-shadow:
     0 1px 2px rgba(26, 32, 40, 0.14),
@@ -1380,8 +1375,8 @@ button {
 
 .filter-more {
   border-radius: var(--radius);
-  background: linear-gradient(180deg, #ffffff, #f3f5f8);
-  border: 1px solid rgba(26, 32, 40, 0.07);
+  background: var(--lav);
+  border: 1px solid rgba(42, 11, 36, 0.08);
   box-shadow: var(--shadow-object);
   padding: 12px 16px;
 }
@@ -2966,9 +2961,7 @@ button {
   display: grid;
   place-items: center;
   padding: 20px;
-  background:
-    radial-gradient(80% 60% at 50% 0%, rgba(109, 77, 255, 0.18), transparent 70%),
-    rgba(10, 12, 16, 0.74);
+  background: rgba(42, 11, 36, 0.72);
   animation: overlay-in 0.16s ease;
   overscroll-behavior: contain;
 }
@@ -3443,7 +3436,7 @@ button {
 
 /* 删除按钮改用紫红的深档，避免和黄色系撞出橙色 */
 .btn-danger {
-  background: linear-gradient(180deg, #b81b8f, #6e0a4c);
+  background: #a3126f;
   color: #fff0fa;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
@@ -3451,7 +3444,7 @@ button {
 }
 
 .btn-danger:hover {
-  background: linear-gradient(180deg, #c9239c, #5b0839);
+  background: #7a0a54;
 }
 
 /* 深色品鉴面板：标签与评分条转白 */
@@ -3488,4 +3481,27 @@ button {
 .taste-panel.tone-blacktea h2,
 .taste-panel.tone-cocoa h2 {
   border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 薰衣草面在薰衣草底上要有清楚的边 */
+.home-hero {
+  border-color: rgba(42, 11, 36, 0.14);
+}
+
+.hud-stat:nth-child(1) {
+  background: var(--lav);
+  border-color: rgba(42, 11, 36, 0.1);
+}
+
+.hud-stat {
+  border-color: rgba(42, 11, 36, 0.1);
+}
+
+.filter-panel,
+.spend-panel,
+.map-panel,
+.bean-card,
+.record-card,
+.equip-card {
+  border-color: rgba(42, 11, 36, 0.1);
 }
