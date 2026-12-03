@@ -3597,3 +3597,37 @@ button {
 .spend-axis .is-current {
   color: var(--ink);
 }
+
+/* ── 全局去阴影 ───────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+}
+
+/* 无阴影后靠边框维持层次 */
+.card {
+  border-color: rgba(42, 11, 36, 0.12);
+}
+
+.hud-stat,
+.bean-card,
+.record-card,
+.equip-card,
+.filter-panel,
+.spend-panel,
+.map-panel,
+.home-hero {
+  border: 1px solid rgba(42, 11, 36, 0.12);
+}
+
+/* 输入框聚焦改用描边，不依赖阴影 */
+.input:focus {
+  outline: 2px solid rgba(201, 54, 174, 0.4);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: rgba(201, 54, 174, 0.24);
+}
