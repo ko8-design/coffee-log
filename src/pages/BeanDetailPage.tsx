@@ -3,8 +3,7 @@ import { EmptyState, PageHeader, StatusBadge, TrendMark } from '../components/ui
 import { BeanShareButton } from '../components/ShareButtons';
 import { CountryFlag } from '../components/flags';
 import { Score } from '../components/Score';
-import { PHOTOS, Photo } from '../components/photos';
-import { BeanImage } from '../components/BeanImage';
+import { PHOTOS, Photo, beanPhoto } from '../components/photos';
 import { useStore } from '../data/store';
 import { sortRecordsNewestFirst } from '../domain/filters';
 import { formatDate, formatFullDate, formatScore, paramSummary, restDays, todayISO } from '../domain/format';
@@ -39,8 +38,7 @@ export default function BeanDetailPage() {
   return (
     <div className="page">
       <PageHeader
-        title={bean.name}
-        subtitle={bean.roaster || '未填写烘焙商'}
+        title="豆子详情"
         backTo="/beans"
         actions={
           <>
@@ -52,23 +50,47 @@ export default function BeanDetailPage() {
         }
       />
 
-      <section className="card info-card">
-        <div className="bean-hero">
-          <BeanImage bean={bean} className="bean-hero-photo" loading="eager" />
-          <div className="bean-hero-main">
-            <p className="bean-hero-origin">
-              <CountryFlag country={bean.country} />
-              <span>{[bean.country, bean.region].filter(Boolean).join('　') || '还没有产地信息'}</span>
-            </p>
-            <StatusBadge status={bean.status} />
-          </div>
+      <section className="bean-sheet">
+        <div className="bean-cover">
+          <Photo
+            src={bean.photo !== '' ? bean.photo : beanPhoto(bean.roastLevel)}
+            alt={`${bean.name} 的豆子`}
+            className="bean-cover-img"
+            loading="eager"
+          />
         </div>
 
-        <dl className="info-grid">
-          <div>
-            <dt>海拔</dt>
-            <dd>{bean.altitudeM === null ? '—' : `${bean.altitudeM} 米`}</dd>
+        <div className="bean-title-block">
+          <h2>{bean.name}</h2>
+          <p>
+            {[bean.roaster, bean.country, bean.region].filter(Boolean).join(' · ') ||
+              '还没有产地信息'}
+          </p>
+          <StatusBadge status={bean.status} />
+        </div>
+
+        <div className="bean-facts">
+          <div className="bean-fact">
+            <strong>{bean.altitudeM === null ? '—' : bean.altitudeM}</strong>
+            <span>海拔 / 米</span>
           </div>
+          <div className="bean-fact">
+            <strong>{days === null ? '—' : days}</strong>
+            <span>养豆 / 天</span>
+          </div>
+          <div className="bean-fact">
+            <strong>{bean.price === null ? '—' : bean.price}</strong>
+            <span>价格 / 元</span>
+          </div>
+          <div className="bean-fact">
+            <strong>{bean.weightG === null ? '—' : bean.weightG}</strong>
+            <span>克数 / g</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="card info-card">
+        <dl className="info-grid">
           <div>
             <dt>品种</dt>
             <dd>{bean.variety || '—'}</dd>
@@ -86,20 +108,12 @@ export default function BeanDetailPage() {
             <dd>{formatFullDate(bean.roastDate) || '—'}</dd>
           </div>
           <div>
-            <dt>养豆天数</dt>
-            <dd>{days === null ? '—' : `${days} 天`}</dd>
-          </div>
-          <div>
             <dt>入豆日期</dt>
             <dd>{formatFullDate(bean.purchasedDate) || '—'}</dd>
           </div>
           <div>
-            <dt>价格</dt>
-            <dd>{bean.price === null ? '—' : `${bean.price} 元`}</dd>
-          </div>
-          <div>
-            <dt>买入克数</dt>
-            <dd>{bean.weightG === null ? '—' : `${bean.weightG} 克`}</dd>
+            <dt>状态</dt>
+            <dd>{bean.status}</dd>
           </div>
         </dl>
 
