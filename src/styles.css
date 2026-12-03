@@ -18,8 +18,8 @@
   --ink-soft: #47213d;
   --muted: #7c5573;
   --faint: #a9849e;
-  --hairline: #f0dceb;
-  --hairline-strong: #e2c2d6;
+  --hairline: #efe9ee;
+  --hairline-strong: #ddd2dc;
 
   --iris: #c936ae;
   --iris-deep: #a3126f;
@@ -56,9 +56,9 @@
     0 3px 6px rgba(26, 32, 40, 0.08),
     0 18px 44px -16px rgba(26, 32, 40, 0.28),
     0 40px 80px -36px rgba(26, 32, 40, 0.34);
-  --glass-bg: linear-gradient(180deg, rgba(252, 253, 255, 0.74), rgba(246, 250, 255, 0.52));
-  --glass-border: rgba(255, 255, 255, 0.65);
-  --glass-edge: rgba(255, 255, 255, 0.9);
+  --glass-bg: #ffffff;
+  --glass-border: rgba(42, 11, 36, 0.1);
+  --glass-edge: #ffffff;
   --tint-iris: linear-gradient(180deg, #f2eaff, #e8dcff);
   --tint-iris-line: #d6c7fb;
   --tint-aqua: linear-gradient(180deg, #ecfaf6, #dcf2ec);
@@ -67,7 +67,7 @@
   --tint-berry-line: #f4cadc;
   --tint-steel: linear-gradient(180deg, #f2f6fc, #e5ecf7);
   --tint-steel-line: #d0dced;
-  --glass-blur: blur(20px) saturate(1.7);
+  --glass-blur: none;
   --scrim: linear-gradient(to top, rgba(16, 18, 22, 0.8), rgba(16, 18, 22, 0.1) 52%, transparent 74%);
 }
 
@@ -331,8 +331,11 @@ button {
 
 .card {
   position: relative;
-  background: var(--lav);
-  border: 1px solid rgba(42, 11, 36, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(42, 11, 36, 0.09);
+  box-shadow:
+    0 1px 2px rgba(42, 11, 36, 0.04),
+    0 14px 30px -18px rgba(42, 11, 36, 0.26);
   border-radius: var(--radius);
   box-shadow: var(--shadow-object), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
@@ -1375,8 +1378,11 @@ button {
 
 .filter-more {
   border-radius: var(--radius);
-  background: var(--lav);
-  border: 1px solid rgba(42, 11, 36, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(42, 11, 36, 0.09);
+  box-shadow:
+    0 1px 2px rgba(42, 11, 36, 0.04),
+    0 14px 30px -18px rgba(42, 11, 36, 0.26);
   box-shadow: var(--shadow-object);
   padding: 12px 16px;
 }
@@ -2203,13 +2209,9 @@ button {
   display: flex;
   gap: 4px;
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(247, 249, 252, 0.72);
-  -webkit-backdrop-filter: blur(26px) saturate(1.8);
-  backdrop-filter: blur(26px) saturate(1.8);
-  border-top: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 -14px 40px rgba(26, 32, 40, 0.14);
+  background: #ffffff;
+  border-top: 1px solid rgba(42, 11, 36, 0.08);
+  box-shadow: 0 -10px 28px -18px rgba(42, 11, 36, 0.18);
 }
 
 .tabbar::before {
@@ -3236,8 +3238,8 @@ button {
 /* ── 五色落地 ─────────────────────────── */
 
 :root {
-  --tint-iris: #ffeafc;
-  --tint-iris-line: #f3cfe8;
+  --tint-iris: #ffffff;
+  --tint-iris-line: rgba(42, 11, 36, 0.1);
   --tint-aqua: #beda62;
   --tint-aqua-line: #a8c44a;
   --tint-berry: #9d96ff;
@@ -3248,7 +3250,51 @@ button {
 
 /* 首页海报：薰衣草底 */
 .home-hero {
-  background: var(--lav);
+  background: var(--orchid);
+  color: #fff;
+  border-color: transparent;
+}
+
+.poster-brand {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.poster-eyebrow,
+.poster-copy,
+.poster-foot {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.poster-headline {
+  color: #fff;
+}
+
+.poster-rule {
+  background: #fff;
+  opacity: 0.9;
+}
+
+.poster-flavors {
+  color: #fff;
+}
+
+.poster-cta {
+  background: #fff;
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.poster-arch {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.75),
+    0 18px 34px -16px rgba(42, 11, 36, 0.45);
+}
+
+.poster-foot {
+  border-top-color: rgba(255, 255, 255, 0.32);
 }
 
 /* HUD：四色平涂，数字统一墨色 */
@@ -3346,10 +3392,10 @@ button {
   color: #fff;
 }
 
-/* 筛选面板回到薰衣草，避免整页都是黄 */
+/* 筛选面板保持白卡 */
 .filter-panel {
-  background: var(--lav);
-  border-color: var(--tint-iris-line);
+  background: #ffffff;
+  border-color: rgba(42, 11, 36, 0.09);
 }
 
 /* 彩色卡片上的次级文字统一用墨色降透明 */
@@ -3489,7 +3535,7 @@ button {
 }
 
 .hud-stat:nth-child(1) {
-  background: var(--lav);
+  background: #ffffff;
   border-color: rgba(42, 11, 36, 0.1);
 }
 
@@ -3504,4 +3550,50 @@ button {
 .record-card,
 .equip-card {
   border-color: rgba(42, 11, 36, 0.1);
+}
+
+/* 花费卡归白，页面只留海报一块大色 */
+.spend-panel {
+  background: #ffffff;
+  border-color: rgba(42, 11, 36, 0.09);
+  color: var(--ink);
+}
+
+.spend-kicker,
+.spend-span,
+.spend-sub {
+  color: var(--muted);
+}
+
+.spend-total,
+.spend-currency {
+  color: var(--ink);
+}
+
+.spend-delta.is-up,
+.spend-delta.is-down,
+.spend-delta.is-flat {
+  color: #ffffff;
+  background: var(--orchid);
+}
+
+.spend-bar > span {
+  background: #ece8fb;
+}
+
+.spend-bar.is-current > span {
+  background: var(--orchid);
+  box-shadow: none;
+}
+
+.spend-bar.is-empty > span {
+  background: #efe9ef;
+}
+
+.spend-axis {
+  color: var(--faint);
+}
+
+.spend-axis .is-current {
+  color: var(--ink);
 }
