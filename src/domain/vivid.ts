@@ -4,12 +4,22 @@ export interface VividTone {
 }
 
 export const VIVID_TONES: VividTone[] = [
-  { name: 'iris', bg: 'linear-gradient(150deg, #7a5cff 0%, #5433e8 58%, #3b22b8 100%)' },
-  { name: 'indigo', bg: 'linear-gradient(150deg, #4f8cff 0%, #2563eb 58%, #1e40af 100%)' },
-  { name: 'teal', bg: 'linear-gradient(150deg, #2fd4c0 0%, #0ea5a0 58%, #0b7a70 100%)' },
-  { name: 'berry', bg: 'linear-gradient(150deg, #ff5f9e 0%, #e01a6a 58%, #a3143f 100%)' },
-  { name: 'plum', bg: 'linear-gradient(150deg, #b06bff 0%, #7c3aed 58%, #5b21b6 100%)' },
-  { name: 'forest', bg: 'linear-gradient(150deg, #34d399 0%, #16a34a 58%, #166534 100%)' },
+  {
+    name: 'orchid',
+    bg: 'linear-gradient(155deg, #d653be 0%, #c936ae 55%, #8e0e60 100%)',
+  },
+  {
+    name: 'periwinkle',
+    bg: 'linear-gradient(155deg, #857cf0 0%, #6e63d6 55%, #4a3fb0 100%)',
+  },
+  {
+    name: 'lime',
+    bg: 'linear-gradient(155deg, #a9c93f 0%, #7e9c25 55%, #4f640f 100%)',
+  },
+  {
+    name: 'sun',
+    bg: 'linear-gradient(155deg, #e0a52f 0%, #b47c12 55%, #77500a 100%)',
+  },
 ];
 
 function hash(text: string): number {

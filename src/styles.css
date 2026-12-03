@@ -1,35 +1,43 @@
-/* 咖啡小计 — 冷银 · 镭射玻璃
-   银白冷调打底，Apple 风格液态玻璃做界面 chrome 与图标，
-   靛紫×水青 为主互补对，品红×钢蓝 为辅对，全局不出现暖橙。 */
+/* 咖啡小计 — 五色体系
+   全部颜色取自五色基准：Lavender Veil #FFEAFC / Soft Periwinkle #9D96FF /
+   Tuscan Sun #FAC75A / Vivid Orchid #C936AE / Yellow Green #BEDA62。
+   浅底配墨紫字，紫红深底配白字；不再使用旧冷银/靛紫体系。 */
 
 :root {
-  --paper: #eef1f6;
-  --surface: #fcfdfe;
-  --surface-2: #eef1f4;
-  --ink: #1a1f26;
-  --ink-soft: #2a323c;
-  --muted: #6e7a87;
-  --faint: #9aa5b0;
-  --hairline: #e3e7ec;
-  --hairline-strong: #ccd3da;
+  /* 五色基准：Lavender Veil / Soft Periwinkle / Tuscan Sun / Vivid Orchid / Yellow Green */
+  --lav: #ffeafc;
+  --peri: #9d96ff;
+  --sun: #fac75a;
+  --orchid: #c936ae;
+  --lime: #beda62;
 
-  --iris: #6d4dff;
-  --iris-deep: #5433e8;
-  --iris-ink: #3b22b8;
-  --teal: #14b8a6;
-  --teal-deep: #0b7a70;
-  --teal-ink: #04302b;
-  --berry: #e01a6a;
-  --berry-ink: #a3143f;
+  --paper: #fff3fd;
+  --surface: #fffafe;
+  --surface-2: #f7e9f5;
+  --ink: #2a0b24;
+  --ink-soft: #47213d;
+  --muted: #7c5573;
+  --faint: #a9849e;
+  --hairline: #f0dceb;
+  --hairline-strong: #e2c2d6;
 
-  --peak: #0b7a70;
-  --peak-bg: rgba(20, 184, 166, 0.16);
-  --resting: #46648c;
-  --resting-bg: rgba(110, 150, 200, 0.18);
-  --done: #5f6b78;
-  --done-bg: rgba(95, 107, 120, 0.14);
-  --danger: #c2264e;
-  --danger-bg: rgba(216, 31, 90, 0.12);
+  --iris: #c936ae;
+  --iris-deep: #a3126f;
+  --iris-ink: #6e0a4c;
+  --teal: #beda62;
+  --teal-deep: #7e9c25;
+  --teal-ink: #37450b;
+  --berry: #fac75a;
+  --berry-ink: #8a5a00;
+
+  --peak: #7e9c25;
+  --peak-bg: rgba(190, 218, 98, 0.34);
+  --resting: #6e5aa8;
+  --resting-bg: rgba(157, 150, 255, 0.26);
+  --done: #8a6b84;
+  --done-bg: rgba(138, 107, 132, 0.16);
+  --danger: #a3126f;
+  --danger-bg: rgba(163, 18, 111, 0.14);
 
   --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
@@ -79,10 +87,10 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    radial-gradient(72% 40% at 10% -6%, rgba(109, 77, 255, 0.16), transparent 62%),
-    radial-gradient(62% 36% at 94% -4%, rgba(20, 184, 166, 0.13), transparent 58%),
-    radial-gradient(54% 42% at 88% 80%, rgba(224, 26, 106, 0.07), transparent 60%),
-    radial-gradient(48% 36% at 0% 94%, rgba(96, 150, 220, 0.09), transparent 60%);
+    radial-gradient(70% 38% at 8% -6%, rgba(157, 150, 255, 0.3), transparent 60%),
+    radial-gradient(58% 34% at 96% -2%, rgba(250, 199, 90, 0.26), transparent 58%),
+    radial-gradient(52% 38% at 90% 82%, rgba(201, 54, 174, 0.16), transparent 60%),
+    radial-gradient(46% 34% at 0% 96%, rgba(190, 218, 98, 0.28), transparent 60%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
@@ -257,17 +265,17 @@ button {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #8f74ff, var(--iris-deep));
-  color: #f4f7ff;
-  border-color: rgba(255, 255, 255, 0.35);
+  background: linear-gradient(180deg, #c936ae, var(--iris-deep));
+  color: #fff5fd;
+  border-color: rgba(255, 255, 255, 0.4);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 4px rgba(40, 15, 120, 0.38),
-    0 8px 20px -6px rgba(84, 51, 232, 0.55);
+    inset 0 -2px 4px rgba(110, 10, 76, 0.4),
+    0 8px 20px -6px rgba(163, 18, 111, 0.5);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #a690ff, #4626d8);
+  background: linear-gradient(180deg, #d653be, #8e0e60);
 }
 
 .btn-ghost {
@@ -2451,15 +2459,14 @@ button {
   pointer-events: none;
 }
 
-/* 列表里只留一层薄色，读起来还是卡片 */
+/* 风味面现在本身就是完整色块 */
 .record-card.tone-surface::before {
-  opacity: 0.55;
+  opacity: 1;
 }
 
-/* 详情页的品鉴区作为整块色面 */
+/* 详情页的品鉴区同样整块平涂 */
 .taste-panel.tone-surface::before {
-  opacity: 0.82;
-  filter: blur(14px) saturate(1.04);
+  opacity: 1;
 }
 
 .tone-floral {
@@ -3231,4 +3238,254 @@ button {
   .map-panel {
     margin-right: 18px;
   }
+}
+
+/* ── 五色落地 ─────────────────────────── */
+
+:root {
+  --tint-iris: #ffeafc;
+  --tint-iris-line: #f3cfe8;
+  --tint-aqua: #beda62;
+  --tint-aqua-line: #a8c44a;
+  --tint-berry: #9d96ff;
+  --tint-berry-line: #857cf0;
+  --tint-steel: #fac75a;
+  --tint-steel-line: #e9b33f;
+}
+
+/* 首页海报：薰衣草底 */
+.home-hero {
+  background: var(--lav);
+}
+
+/* HUD：四色平涂，数字统一墨色 */
+.hud-strip .hud-stat .hud-value {
+  color: var(--ink);
+}
+
+.hud-label {
+  color: rgba(42, 11, 36, 0.62);
+}
+
+/* 地图：长春花蓝 */
+.map-panel {
+  background: var(--peri);
+  border-color: var(--tint-berry-line);
+}
+
+.map-panel .panel-head h2,
+.map-panel .panel-count {
+  color: var(--ink);
+}
+
+.origin-dots circle {
+  fill: rgba(42, 11, 36, 0.46);
+}
+
+.origin-belt line {
+  stroke: rgba(42, 11, 36, 0.24);
+}
+
+.origin-pin-core {
+  fill: var(--orchid);
+  stroke: #fff;
+}
+
+.origin-pin-halo {
+  stroke: rgba(201, 54, 174, 0.7);
+}
+
+.origin-map-legend {
+  border-top-color: rgba(42, 11, 36, 0.22);
+}
+
+.map-legend-item {
+  color: var(--ink);
+}
+
+.map-legend-empty {
+  color: rgba(42, 11, 36, 0.7);
+}
+
+/* 花费：紫红大块，白字 */
+.spend-panel {
+  background: var(--orchid);
+  border-color: transparent;
+  color: #fff;
+}
+
+.spend-kicker,
+.spend-span,
+.spend-sub {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.spend-total,
+.spend-currency {
+  color: #fff;
+}
+
+.spend-delta.is-up,
+.spend-delta.is-down,
+.spend-delta.is-flat {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.spend-bar > span {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.spend-bar.is-current > span {
+  background: #fff;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.4);
+}
+
+.spend-bar.is-empty > span {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.spend-axis {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.spend-axis .is-current {
+  color: #fff;
+}
+
+/* 筛选面板回到薰衣草，避免整页都是黄 */
+.filter-panel {
+  background: var(--lav);
+  border-color: var(--tint-iris-line);
+}
+
+/* 彩色卡片上的次级文字统一用墨色降透明 */
+.bean-card .muted,
+.bean-card .bean-foot,
+.bean-card .bean-origin span,
+.equip-card .equip-meta,
+.equip-card .muted {
+  color: rgba(42, 11, 36, 0.7);
+}
+
+.bean-card .bean-foot {
+  border-top-color: rgba(42, 11, 36, 0.18);
+}
+
+.bean-card .bean-thumb {
+  box-shadow:
+    0 6px 14px rgba(42, 11, 36, 0.18),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.75);
+}
+
+/* 风味底色改建在五色上：浅底墨字，深底白字 */
+.tone-floral { --tone-bg: #cfc9ff; }
+.tone-jasmine { --tone-bg: #eaf7c6; }
+.tone-citrus { --tone-bg: #beda62; }
+.tone-berry { --tone-bg: #c936ae; }
+.tone-grape { --tone-bg: #9d96ff; }
+.tone-tropical { --tone-bg: #a9c93f; }
+.tone-honey { --tone-bg: #fac75a; }
+.tone-blacktea { --tone-bg: #a3126f; }
+.tone-cocoa { --tone-bg: #6e63d6; }
+.tone-smoky { --tone-bg: #c9b7c4; }
+
+.tone-surface {
+  color: var(--ink);
+}
+
+.record-card.tone-berry,
+.record-card.tone-blacktea,
+.record-card.tone-cocoa,
+.taste-panel.tone-berry,
+.taste-panel.tone-blacktea,
+.taste-panel.tone-cocoa {
+  color: #fff;
+}
+
+.record-card.tone-berry .record-meta,
+.record-card.tone-berry .score-tag-label,
+.record-card.tone-berry .pour-water,
+.record-card.tone-berry .pour-time,
+.record-card.tone-blacktea .record-meta,
+.record-card.tone-blacktea .score-tag-label,
+.record-card.tone-blacktea .pour-water,
+.record-card.tone-blacktea .pour-time,
+.record-card.tone-cocoa .record-meta,
+.record-card.tone-cocoa .score-tag-label,
+.record-card.tone-cocoa .pour-water,
+.record-card.tone-cocoa .pour-time {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.record-card.tone-berry .record-foot,
+.record-card.tone-blacktea .record-foot,
+.record-card.tone-cocoa .record-foot {
+  border-top-color: rgba(255, 255, 255, 0.28);
+}
+
+.record-card.tone-berry .text-link,
+.record-card.tone-blacktea .text-link,
+.record-card.tone-cocoa .text-link {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+
+/* 彩色豆卡上的状态胶囊改为墨色半透明，别和卡底色打架 */
+.bean-card .status {
+  background: rgba(42, 11, 36, 0.14);
+  color: var(--ink);
+}
+
+.bean-card .status .status-dot {
+  box-shadow: none;
+}
+
+/* 删除按钮改用紫红的深档，避免和黄色系撞出橙色 */
+.btn-danger {
+  background: linear-gradient(180deg, #b81b8f, #6e0a4c);
+  color: #fff0fa;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 20px -6px rgba(110, 10, 76, 0.45);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(180deg, #c9239c, #5b0839);
+}
+
+/* 深色品鉴面板：标签与评分条转白 */
+.taste-panel.tone-berry .detail-label,
+.taste-panel.tone-blacktea .detail-label,
+.taste-panel.tone-cocoa .detail-label,
+.taste-panel.tone-berry .score-row > span:first-child,
+.taste-panel.tone-blacktea .score-row > span:first-child,
+.taste-panel.tone-cocoa .score-row > span:first-child {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.taste-panel.tone-berry .score-track,
+.taste-panel.tone-blacktea .score-track,
+.taste-panel.tone-cocoa .score-track {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.taste-panel.tone-berry .score-track > span,
+.taste-panel.tone-blacktea .score-track > span,
+.taste-panel.tone-cocoa .score-track > span {
+  background: #fff;
+}
+
+.taste-panel.tone-berry .tag,
+.taste-panel.tone-blacktea .tag,
+.taste-panel.tone-cocoa .tag {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.taste-panel.tone-berry h2,
+.taste-panel.tone-blacktea h2,
+.taste-panel.tone-cocoa h2 {
+  border-bottom-color: rgba(255, 255, 255, 0.3);
 }
