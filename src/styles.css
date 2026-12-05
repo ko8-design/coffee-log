@@ -148,6 +148,8 @@ button {
 }
 
 .app-main {
+  position: relative;
+  z-index: 1;
   width: min(640px, 100%);
   margin: 0 auto;
   padding: 18px 20px calc(96px + env(safe-area-inset-bottom));
@@ -4476,4 +4478,43 @@ button {
 
 .map-panel .origin-map-legend {
   padding: 10px 4px 0;
+}
+
+/* 页面背景：宽窄不一、上下错落的竖条纹 */
+.page-stripes {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.stripe-a {
+  fill: var(--stripe-a);
+}
+
+.stripe-b {
+  fill: var(--stripe-b);
+}
+
+.theme-beans {
+  --stripe-a: #9d96ff;
+  --stripe-b: #beda62;
+}
+
+.theme-records {
+  --stripe-a: #fac75a;
+  --stripe-b: #c936ae;
+}
+
+.theme-score {
+  --stripe-a: #c936ae;
+  --stripe-b: #9d96ff;
+}
+
+.theme-equipment {
+  --stripe-a: #beda62;
+  --stripe-b: #9d96ff;
 }

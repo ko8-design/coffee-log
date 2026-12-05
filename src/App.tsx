@@ -1,5 +1,6 @@
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useStore } from './data/store';
+import { PageStripes } from './components/PageStripes';
 import type { TabIconName } from './tabIcons';
 import BeansPage from './pages/BeansPage';
 import BeanFormPage from './pages/BeanFormPage';
@@ -68,9 +69,19 @@ function TabIcon({ name }: { name: TabIconName }) {
 
 export default function App() {
   const { loadError, saveError } = useStore();
+  const { pathname } = useLocation();
+  const theme = pathname.startsWith('/records')
+    ? 'records'
+    : pathname.startsWith('/score')
+      ? 'score'
+      : pathname.startsWith('/equipment')
+        ? 'equipment'
+        : 'beans';
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell theme-${theme}`}>
+      <PageStripes />
+
       {loadError ? <div className="global-notice">{loadError}</div> : null}
       {saveError ? <div className="global-notice">{saveError}</div> : null}
 
