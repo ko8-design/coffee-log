@@ -129,6 +129,8 @@ export function OriginMap({ beans }: { beans: Bean[] }) {
     let running = false;
     let visible = true;
     let lastFrame = 0;
+    let disposed = false;
+    const flags = new Map<string, HTMLImageElement>();
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -174,17 +176,64 @@ export function OriginMap({ beans }: { beans: Bean[] }) {
         ctx.fill();
       }
 
+      const placed: Array<{ x: number; y: number }> = [];
       for (const pin of pins) {
         const p = project(pin.vector);
         if (p.z <= 0.02) continue;
+
+        let px = p.x;
+        let py = p.y;
+        for (let attempt = 0; attempt < 6; attempt++) {
+          let moved = false;
+          for (const q of placed) {
+            const dx = px - q.x;
+            const dy = py - q.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < 18) {
+              const nx = distance > 0.01 ? dx / distance : 1;
+              const ny = distance > 0.01 ? dy / distance : 0;
+              px = q.x + nx * 18;
+              py = q.y + ny * 18;
+              moved = true;
+            }
+          }
+          if (!moved) break;
+        }
+        placed.push({ x: px, y: py });
+
+        if (Math.hypot(px - p.x, py - p.y) > 2) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(px, py);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        const size = 14 + p.z * 4;
+        const r = size / 2;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 5, 0, TAU);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+        ctx.arc(px, py, r + 1.6, 0, TAU);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
         ctx.fill();
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.3, 0, TAU);
-        ctx.fillStyle = '#c936ae';
-        ctx.fill();
+
+        const flag = flags.get(pin.key);
+        if (flag && flag.complete && flag.naturalWidth > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, TAU);
+          ctx.clip();
+          const scale = Math.max((r * 2) / flag.naturalWidth, (r * 2) / flag.naturalHeight);
+          const dw = flag.naturalWidth * scale;
+          const dh = flag.naturalHeight * scale;
+          ctx.drawImage(flag, px - dw / 2, py - dh / 2, dw, dh);
+          ctx.restore();
+        } else {
+          ctx.beginPath();
+          ctx.arc(px, py, r * 0.55, 0, TAU);
+          ctx.fillStyle = '#c936ae';
+          ctx.fill();
+        }
       }
 
       ctx.restore();
@@ -237,6 +286,16 @@ export function OriginMap({ beans }: { beans: Bean[] }) {
       raf = 0;
     };
 
+    for (const pin of pins) {
+      const flag = new Image();
+      flag.decoding = 'async';
+      flag.onload = () => {
+        if (!disposed) draw();
+      };
+      flag.src = `https://flagcdn.com/w80/${pin.key}.png`;
+      flags.set(pin.key, flag);
+    }
+
     resize();
     if (!reduced) start();
 
@@ -288,6 +347,7 @@ export function OriginMap({ beans }: { beans: Bean[] }) {
     canvas.addEventListener('pointercancel', onUp);
 
     return () => {
+      disposed = true;
       stop();
       observer.disconnect();
       intersection.disconnect();
