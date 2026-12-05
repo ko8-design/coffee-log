@@ -1,6 +1,6 @@
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useStore } from './data/store';
-import { PageStripes } from './components/PageStripes';
+import { PageWaves } from './components/PageWaves';
 import type { TabIconName } from './tabIcons';
 import BeansPage from './pages/BeansPage';
 import BeanFormPage from './pages/BeanFormPage';
@@ -80,7 +80,7 @@ export default function App() {
 
   return (
     <div className={`app-shell theme-${theme}`}>
-      <PageStripes />
+      <PageWaves />
 
       {loadError ? <div className="global-notice">{loadError}</div> : null}
       {saveError ? <div className="global-notice">{saveError}</div> : null}

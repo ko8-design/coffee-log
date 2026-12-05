@@ -4480,41 +4480,200 @@ button {
   padding: 10px 4px 0;
 }
 
-/* 页面背景：宽窄不一、上下错落的竖条纹 */
-.page-stripes {
+/* 页面背景：流动的粗细渐变波纹 */
+.page-waves {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 1;
+  opacity: 0.65;
 }
 
-.stripe-a {
-  fill: var(--stripe-a);
-}
-
-.stripe-b {
-  fill: var(--stripe-b);
+.wave-line {
+  fill: var(--wave-color);
 }
 
 .theme-beans {
-  --stripe-a: #9d96ff;
-  --stripe-b: #beda62;
+  --wave-color: #9d96ff;
 }
 
 .theme-records {
-  --stripe-a: #fac75a;
-  --stripe-b: #c936ae;
+  --wave-color: #fac75a;
 }
 
 .theme-score {
-  --stripe-a: #c936ae;
-  --stripe-b: #9d96ff;
+  --wave-color: #c936ae;
 }
 
 .theme-equipment {
-  --stripe-a: #beda62;
-  --stripe-b: #9d96ff;
+  --wave-color: #beda62;
+}
+
+/* 信息框：10% 灰玻璃 */
+:root {
+  --glass-fill: rgba(128, 128, 128, 0.1);
+  --glass-filter: blur(12px) saturate(1.08);
+}
+
+.card:not(.tint-aqua):not(.tint-berry):not(.tint-steel):not(.is-vivid),
+.filter-more,
+.segmented {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* 列表与器材信息框同样改为灰玻璃 */
+.bean-stack,
+.record-stack,
+.score-stack,
+.equip-feature,
+.equip-arch-block,
+.equip-pill,
+.equip-grid-card {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.bean-row,
+.bean-row:nth-child(4n + 2),
+.bean-row:nth-child(4n + 3),
+.bean-row:nth-child(4n + 4) {
+  background: transparent;
+}
+
+.record-row,
+.record-row.tone-berry,
+.record-row.tone-blacktea,
+.record-row.tone-cocoa {
+  background: transparent;
+  color: var(--ink);
+}
+
+.record-row.tone-surface::before {
+  opacity: 0;
+}
+
+.record-row-name::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone-bg, rgba(42, 11, 36, 0.12));
+  border: 1px solid rgba(42, 11, 36, 0.12);
+}
+
+.record-row.tone-berry .record-params,
+.record-row.tone-berry .score-tag-label,
+.record-row.tone-berry .pour-water,
+.record-row.tone-berry .pour-time,
+.record-row.tone-blacktea .record-params,
+.record-row.tone-blacktea .score-tag-label,
+.record-row.tone-blacktea .pour-water,
+.record-row.tone-blacktea .pour-time,
+.record-row.tone-cocoa .record-params,
+.record-row.tone-cocoa .score-tag-label,
+.record-row.tone-cocoa .pour-water,
+.record-row.tone-cocoa .pour-time {
+  color: rgba(42, 11, 36, 0.7);
+}
+
+.record-row.tone-berry .record-date,
+.record-row.tone-blacktea .record-date,
+.record-row.tone-cocoa .record-date {
+  color: var(--ink-soft);
+  border-color: rgba(42, 11, 36, 0.2);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.record-row.tone-berry .record-row-foot,
+.record-row.tone-blacktea .record-row-foot,
+.record-row.tone-cocoa .record-row-foot {
+  border-top-color: rgba(42, 11, 36, 0.12);
+}
+
+.record-row.tone-berry .text-link,
+.record-row.tone-blacktea .text-link,
+.record-row.tone-cocoa .text-link {
+  color: var(--iris-deep);
+  border-bottom-color: rgba(201, 54, 174, 0.4);
+}
+
+.record-row.tone-berry .tag,
+.record-row.tone-blacktea .tag,
+.record-row.tone-cocoa .tag {
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--hairline-strong);
+}
+
+.record-row.tone-berry .pour-track::before,
+.record-row.tone-blacktea .pour-track::before,
+.record-row.tone-cocoa .pour-track::before {
+  background: var(--hairline-strong);
+}
+
+.score-stack .score-card.is-vivid {
+  background: transparent;
+  color: var(--ink);
+}
+
+.score-stack .score-card + .score-card {
+  border-top-color: rgba(42, 11, 36, 0.12);
+}
+
+.score-stack .score-card.is-vivid .bean-origin,
+.score-stack .score-card.is-vivid .bean-meta,
+.score-stack .score-card.is-vivid .score-tag-label,
+.score-stack .score-card.is-vivid .mini-bar-label,
+.score-stack .score-card.is-vivid .score-card-foot {
+  color: rgba(42, 11, 36, 0.7);
+}
+
+.score-stack .score-card.is-vivid .score-card-foot {
+  border-top-color: rgba(42, 11, 36, 0.12);
+}
+
+.score-stack .score-card.is-vivid .trend-up {
+  color: var(--teal-deep);
+}
+
+.score-stack .score-card.is-vivid .trend-down {
+  color: var(--danger);
+}
+
+.score-stack .score-card.is-vivid .trend-flat {
+  color: var(--muted);
+}
+
+.score-stack .score-card.is-vivid .mini-block {
+  background: var(--hairline);
+}
+
+.score-stack .score-card.is-vivid .mini-block.on {
+  background: var(--orchid);
+}
+
+.equip-arch-item {
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.bean-fact,
+.card.tint-aqua.form-section {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.summary-strip > div {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.5);
 }
