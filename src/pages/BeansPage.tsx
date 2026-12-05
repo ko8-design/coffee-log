@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { EmptyState, PageHeader, Segmented, StatusBadge } from '../components/ui';
 import { CountryFlag, countryKey } from '../components/flags';
 import { OriginMap } from '../components/OriginMap';
-import { PHOTOS, Photo } from '../components/photos';
+import { PHOTOS, Photo, beanPhoto } from '../components/photos';
 import { BeanImage } from '../components/BeanImage';
 import { SpendPanel } from '../components/SpendPanel';
 import { useStore } from '../data/store';
@@ -94,13 +94,29 @@ export default function BeansPage() {
             记一杯 ↗
           </Link>
         </div>
-        <div className="poster-arch">
-          <Photo
-            src={hero.bean && hero.bean.photo !== '' ? hero.bean.photo : PHOTOS.heroBrew}
-            alt={hero.bean ? `${hero.bean.name} 的豆子照片` : '手冲咖啡'}
-            className="poster-photo"
-            loading="eager"
-          />
+        <div className="poster-arches">
+          <span className="poster-arch">
+            <Photo
+              src={
+                hero.bean && hero.bean.photo !== ''
+                  ? hero.bean.photo
+                  : hero.bean
+                    ? beanPhoto(hero.bean.roastLevel)
+                    : PHOTOS.bag
+              }
+              alt={hero.bean ? `${hero.bean.name} 的豆子照片` : '咖啡豆'}
+              className="poster-photo"
+              loading="eager"
+            />
+          </span>
+          <span className="poster-arch poster-arch-second">
+            <Photo
+              src={PHOTOS.heroBrew}
+              alt="手冲咖啡"
+              className="poster-photo"
+              loading="eager"
+            />
+          </span>
         </div>
         <footer className="poster-foot">
           <span>
@@ -171,11 +187,11 @@ export default function BeansPage() {
           }
         />
       ) : (
-        <div className="list">
+        <div className="bean-stack">
           {beans.map((bean) => {
             const days = restDays(bean.roastDate, today);
             return (
-              <Link to={`/beans/${bean.id}`} className="card bean-card" key={bean.id}>
+              <Link to={`/beans/${bean.id}`} className="bean-row" key={bean.id}>
                 <div className="bean-thumb">
                   <BeanImage bean={bean} className="thumb-photo" />
                   <span className="thumb-roast">{bean.roastLevel}</span>

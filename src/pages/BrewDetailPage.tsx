@@ -3,7 +3,6 @@ import { EmptyState, PageHeader } from '../components/ui';
 import { BrewShareButton } from '../components/ShareButtons';
 import { PourTimeline } from '../components/PourTimeline';
 import { CountryFlag } from '../components/flags';
-import { Score } from '../components/Score';
 import { toneClass, toneOfTags } from '../components/flavorTone';
 import { useStore } from '../data/store';
 import { formatDate, formatDuration, formatScore } from '../domain/format';
@@ -43,6 +42,14 @@ export default function BrewDetailPage() {
     return [item.brand, item.model].filter(Boolean).join(' ') || item.category;
   };
 
+  const equipmentSlots: Array<[string, string]> = [
+    ['磨豆机', equipmentName(record.grinderId)],
+    ['壶', equipmentName(record.kettleId)],
+    ['秤', equipmentName(record.scaleId)],
+    ['滤杯', equipmentName(record.dripperId)],
+    ['滤纸', equipmentName(record.filterPaperId)],
+  ];
+
   const handleDelete = () => {
     if (!window.confirm('删除这条冲煮记录？此操作不可撤销。')) return;
     deleteRecord(record.id);
@@ -65,26 +72,21 @@ export default function BrewDetailPage() {
         }
       />
 
-      <section className="record-hero card">
-        <div className="record-hero-main">
-          <Link to={`/beans/${record.beanId}`} className="record-bean">
-            {bean?.name ?? '未知豆子'}
-          </Link>
-          <p className="record-origin">
+      <section className="brew-head">
+        <Link to={`/beans/${record.beanId}`} className="brew-bean">
+          {bean?.name ?? '未知豆子'}
+        </Link>
+        <p className="brew-origin">
           {bean ? <CountryFlag country={bean.country} /> : null}
-            <span>
-              {bean
-                ? [bean.roaster, bean.country, bean.region].filter(Boolean).join('　')
-                : '豆子已被删除'}
-            </span>
-          </p>
-        </div>
-        <div className="record-hero-score">
-          <Score
-            value={formatScore(total)}
-            size="xl"
-            label={record.manualTotal === null ? '六维均值' : '手动覆盖'}
-          />
+          <span>
+            {bean
+              ? [bean.roaster, bean.country, bean.region].filter(Boolean).join('　')
+              : '豆子已被删除'}
+          </span>
+        </p>
+        <div className="brew-score-disc">
+          <strong>{formatScore(total)}</strong>
+          <span>{record.manualTotal === null ? '六维均值' : '手动覆盖'}</span>
         </div>
       </section>
 
@@ -93,7 +95,7 @@ export default function BrewDetailPage() {
         {record.pours.length > 0 ? (
           <PourTimeline pours={record.pours} totalTimeSec={record.totalTimeSec} />
         ) : null}
-        <div className="detail-grid">
+        <div className="detail-grid is-spec">
           <div className="detail-row">
             <span className="detail-label">粉量</span>
             <span className="detail-value">{record.doseG} g</span>
@@ -125,27 +127,13 @@ export default function BrewDetailPage() {
 
       <section className="card form-section tint-aqua">
         <h2>器材</h2>
-        <div className="detail-grid">
-          <div className="detail-row">
-            <span className="detail-label">磨豆机</span>
-            <span className="detail-value">{equipmentName(record.grinderId)}</span>
-          </div>
-          <div className="detail-row">
-            <span className="detail-label">壶</span>
-            <span className="detail-value">{equipmentName(record.kettleId)}</span>
-          </div>
-          <div className="detail-row">
-            <span className="detail-label">秤</span>
-            <span className="detail-value">{equipmentName(record.scaleId)}</span>
-          </div>
-          <div className="detail-row">
-            <span className="detail-label">滤杯</span>
-            <span className="detail-value">{equipmentName(record.dripperId)}</span>
-          </div>
-          <div className="detail-row">
-            <span className="detail-label">滤纸</span>
-            <span className="detail-value">{equipmentName(record.filterPaperId)}</span>
-          </div>
+        <div className="equip-arches">
+          {equipmentSlots.map(([label, value]) => (
+            <div className="equip-arch" key={label}>
+              <span className="equip-arch-label">{label}</span>
+              <strong>{value}</strong>
+            </div>
+          ))}
         </div>
       </section>
 

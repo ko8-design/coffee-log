@@ -34,21 +34,22 @@ export default function EquipmentPage() {
           const items = data.equipment.filter((item) => item.category === category);
           return (
             <section className="section" key={category}>
-              <div className="section-head">
+              <div className="section-head is-centered">
                 <h2>{category}</h2>
+                <span className="muted">{items.length} 件</span>
                 <Link
                   className="text-link"
                   to={`/equipment/new?category=${encodeURIComponent(category)}`}
                 >
-                  添加
+                  添加{category}
                 </Link>
               </div>
               {items.length === 0 ? (
                 <p className="muted group-empty">还没有{category}</p>
               ) : (
-                <div className="list">
+                <div className="equip-stack">
                   {items.map((item) => (
-                    <div className="card equip-card" key={item.id}>
+                    <div className="equip-item" key={item.id}>
                       <span className="equip-icon">
                         <Photo
                           src={equipmentPhoto(category)}

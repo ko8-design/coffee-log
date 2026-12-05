@@ -3725,3 +3725,393 @@ button {
   gap: 3px;
   text-align: center;
 }
+
+.section-head.is-centered .text-link {
+  margin-top: 2px;
+}
+
+/* ── 模板语言落地：双图、圆形、宽行、细线表 ── */
+
+/* 首页海报：两张拱形图并排，第二张下移 */
+.poster-arches {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-self: stretch;
+  min-height: 0;
+}
+
+.poster-arches .poster-arch {
+  grid-column: auto;
+  grid-row: auto;
+  align-self: stretch;
+  min-height: 0;
+  border-radius: 999px 999px 14px 14px;
+}
+
+.poster-arch-second {
+  margin-top: 18px;
+}
+
+/* HUD 改四个圆牌 */
+.hud-strip {
+  gap: 8px;
+}
+
+.hud-strip .hud-stat {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 0;
+  justify-content: center;
+  gap: 1px;
+}
+
+.hud-strip .hud-value {
+  font-size: 22px;
+}
+
+.hud-strip .hud-label {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+/* 豆仓列表：一整块面板，宽行用细线分隔 */
+.bean-stack {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(42, 11, 36, 0.12);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.bean-row {
+  display: flex;
+  gap: 12px;
+  padding: 13px 14px;
+  background: #ffffff;
+}
+
+.bean-row + .bean-row {
+  border-top: 1px solid rgba(42, 11, 36, 0.14);
+}
+
+.bean-row:nth-child(4n + 2) { background: var(--tint-aqua); }
+.bean-row:nth-child(4n + 3) { background: var(--tint-berry); }
+.bean-row:nth-child(4n + 4) { background: var(--tint-steel); }
+
+.bean-row .bean-thumb {
+  width: 74px;
+  height: 74px;
+  border-radius: 16px;
+}
+
+.bean-row .muted,
+.bean-row .bean-foot,
+.bean-row .bean-origin span {
+  color: rgba(42, 11, 36, 0.7);
+}
+
+.bean-row .bean-foot {
+  border-top-color: rgba(42, 11, 36, 0.18);
+}
+
+.bean-row .status {
+  background: rgba(42, 11, 36, 0.14);
+  color: var(--ink);
+}
+
+/* 记录页：风味色带堆叠，右上日期胶囊 */
+.record-stack {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(42, 11, 36, 0.12);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.record-row {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px 16px 13px;
+  background: var(--tone-bg, #ffffff);
+}
+
+.record-row + .record-row {
+  border-top: 1px solid rgba(42, 11, 36, 0.14);
+}
+
+.record-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.record-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.record-row-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.record-row-name strong {
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.record-date {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 11, 36, 0.2);
+  background: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.record-row-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.record-params {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(42, 11, 36, 0.7);
+  overflow-wrap: anywhere;
+}
+
+.record-row-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(42, 11, 36, 0.12);
+}
+
+.record-row.tone-berry,
+.record-row.tone-blacktea,
+.record-row.tone-cocoa {
+  color: #ffffff;
+}
+
+.record-row.tone-berry .record-params,
+.record-row.tone-berry .score-tag-label,
+.record-row.tone-berry .pour-water,
+.record-row.tone-berry .pour-time,
+.record-row.tone-blacktea .record-params,
+.record-row.tone-blacktea .score-tag-label,
+.record-row.tone-blacktea .pour-water,
+.record-row.tone-blacktea .pour-time,
+.record-row.tone-cocoa .record-params,
+.record-row.tone-cocoa .score-tag-label,
+.record-row.tone-cocoa .pour-water,
+.record-row.tone-cocoa .pour-time {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.record-row.tone-berry .record-date,
+.record-row.tone-blacktea .record-date,
+.record-row.tone-cocoa .record-date {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.record-row.tone-berry .record-row-foot,
+.record-row.tone-blacktea .record-row-foot,
+.record-row.tone-cocoa .record-row-foot {
+  border-top-color: rgba(255, 255, 255, 0.28);
+}
+
+.record-row.tone-berry .text-link,
+.record-row.tone-blacktea .text-link,
+.record-row.tone-cocoa .text-link {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+
+.record-row.tone-berry .tag,
+.record-row.tone-blacktea .tag,
+.record-row.tone-cocoa .tag {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.record-row.tone-berry .pour-track::before,
+.record-row.tone-blacktea .pour-track::before,
+.record-row.tone-cocoa .pour-track::before {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 冲煮详情：居中标题 + 大分圆盘 */
+.brew-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0 2px;
+  text-align: center;
+}
+
+.brew-bean {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.brew-origin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.brew-score-disc {
+  margin-top: 8px;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  background: var(--orchid);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.brew-score-disc strong {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.brew-score-disc span {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* 参数：两列细线规格表 */
+.detail-grid.is-spec {
+  gap: 0;
+  border-top: 1px solid rgba(42, 11, 36, 0.12);
+}
+
+.detail-grid.is-spec .detail-row {
+  padding: 10px 0;
+  gap: 2px;
+  border-bottom: 1px solid rgba(42, 11, 36, 0.12);
+}
+
+.detail-grid.is-spec .detail-row:nth-child(2n) {
+  padding-left: 16px;
+  border-left: 1px solid rgba(42, 11, 36, 0.12);
+}
+
+/* 器材：一排拱形白块，放在色块卡里 */
+.equip-arches {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+  scrollbar-width: none;
+}
+
+.equip-arches::-webkit-scrollbar {
+  display: none;
+}
+
+.equip-arch {
+  flex: 1 0 104px;
+  min-width: 104px;
+  padding: 20px 8px 12px;
+  border-radius: 999px 999px 16px 16px;
+  border: 1px solid rgba(42, 11, 36, 0.14);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.equip-arch-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.equip-arch strong {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+/* 器具页：宽行面板 + 圆形图标 */
+.equip-stack {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(42, 11, 36, 0.12);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.equip-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+}
+
+.equip-item + .equip-item {
+  border-top: 1px solid rgba(42, 11, 36, 0.12);
+}
+
+.equip-stack .equip-icon {
+  border-radius: 50%;
+}
+
+@media (max-width: 360px) {
+  .poster-arches {
+    gap: 6px;
+  }
+
+  .poster-arch-second {
+    margin-top: 12px;
+  }
+
+  .bean-row .bean-thumb {
+    width: 64px;
+    height: 64px;
+  }
+}

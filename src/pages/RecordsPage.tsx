@@ -141,30 +141,27 @@ export default function RecordsPage() {
           }
         />
       ) : (
-        <div className="list">
+        <div className="record-stack">
           {records.map((record) => {
             const bean = data.beans.find((item) => item.id === record.beanId);
             const tone = toneClass(toneOfTags(record.flavorTags));
             return (
-              <article
-                className={['card', 'record-card', tone].filter(Boolean).join(' ')}
-                key={record.id}
-              >
-                <Link to={`/records/${record.id}`} className="record-main">
-                  <div className="record-head">
-                    <span className="record-title">
+              <article className={['record-row', tone].filter(Boolean).join(' ')} key={record.id}>
+                <Link to={`/records/${record.id}`} className="record-row-main">
+                  <div className="record-row-head">
+                    <span className="record-row-name">
                       {bean ? <CountryFlag country={bean.country} /> : null}
                       <strong>{bean?.name ?? '未知豆子'}</strong>
                     </span>
-                    <Score value={formatScore(totalOf(record))} label="分" />
+                    <span className="record-date">{formatDate(record.brewedAt)}</span>
                   </div>
-                  <div className="record-meta">
-                    <span>{formatDate(record.brewedAt)}</span>
-                    <span>{paramSummary(record)}</span>
+                  <div className="record-row-mid">
+                    <span className="record-params">{paramSummary(record)}</span>
+                    <Score value={formatScore(totalOf(record))} label="分" />
                   </div>
                   <PourTimeline pours={record.pours} totalTimeSec={record.totalTimeSec} compact />
                 </Link>
-                <div className="record-foot">
+                <div className="record-row-foot">
                   {record.flavorTags.length > 0 ? (
                     <div className="tag-row">
                       {record.flavorTags.slice(0, 4).map((tag) => (
