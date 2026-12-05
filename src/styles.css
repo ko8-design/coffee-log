@@ -622,52 +622,22 @@ button {
   gap: 10px;
 }
 
-.origin-map-svg {
+.origin-globe-wrap {
+  position: relative;
   width: 100%;
-  height: auto;
+  aspect-ratio: 1 / 0.9;
 }
 
-.origin-dots circle {
-  fill: rgba(26, 32, 40, 0.48);
+.origin-globe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
 }
 
-.origin-belt line {
-  stroke: var(--hairline-strong);
-  stroke-width: 0.3;
-  stroke-dasharray: 1.2 1.2;
-}
-
-.origin-pin-core {
-  fill: var(--iris);
-  stroke: #fff;
-  stroke-width: 0.35;
-}
-
-.origin-pin-halo {
-  fill: none;
-  stroke: rgba(109, 77, 255, 0.55);
-  stroke-width: 0.28;
-  animation: pin-pulse 2.4s ease-out infinite;
-}
-
-@keyframes pin-pulse {
-  0% {
-    opacity: 0.9;
-    transform: scale(0.55);
-  }
-  70% {
-    opacity: 0;
-    transform: scale(1.25);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.25);
-  }
-}
-
-.origin-pin {
-  transform-box: fill-box;
-  transform-origin: center;
+.origin-globe:active {
+  cursor: grabbing;
 }
 
 .origin-map-legend {
@@ -4490,4 +4460,20 @@ button {
 
 .score-stack .score-card:hover {
   transform: none;
+}
+
+/* 产地地图：咖啡液滩涂轮廓，去掉圆角矩形卡片 */
+.map-panel {
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.map-panel .panel-head {
+  padding: 0 4px 2px;
+  margin-bottom: 6px;
+}
+
+.map-panel .origin-map-legend {
+  padding: 10px 4px 0;
 }

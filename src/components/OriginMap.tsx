@@ -1,26 +1,93 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { Bean } from '../domain/types';
 import { countryKey, countryName, CountryFlag } from './flags';
-import { LAND, MAP_HEIGHT, MAP_WIDTH, ORIGIN_COORDS } from './world';
+import { LAND_MASK } from './landMask';
+import { MAP_HEIGHT, MAP_WIDTH, ORIGIN_COORDS } from './world';
 
-const DOT_STEP = 1.5;
-const DOT_RADIUS = 0.38;
+const STEP = 3;
+const RAD = Math.PI / 180;
+const TAU = Math.PI * 2;
+const TILT = 14 * RAD;
 
-const LAND_DOTS: Array<[number, number]> = (() => {
-  const dots: Array<[number, number]> = [];
-  for (const [x, y, w, h] of LAND) {
-    for (let dy = 0.75; dy < h; dy += DOT_STEP) {
-      for (let dx = 0.75; dx < w; dx += DOT_STEP) {
-        dots.push([x + dx, y + dy]);
-      }
+interface Vec3 {
+  x: number;
+  y: number;
+  z: number;
+}
+
+interface Origin {
+  key: string;
+  name: string;
+  count: number;
+}
+
+function isLand(lon: number, lat: number): boolean {
+  const col = Math.min(359, Math.max(0, Math.floor(lon + 180)));
+  const row = Math.min(179, Math.max(0, Math.floor(90 - lat)));
+  const digit = parseInt(LAND_MASK[row][col >> 2], 16);
+  return (digit & (8 >> (col & 3))) !== 0;
+}
+
+function toVector(lonDeg: number, latDeg: number): Vec3 {
+  const lon = lonDeg * RAD;
+  const lat = latDeg * RAD;
+  return {
+    x: Math.cos(lat) * Math.sin(lon),
+    y: Math.sin(lat),
+    z: Math.cos(lat) * Math.cos(lon),
+  };
+}
+
+const LAND_DOTS: Vec3[] = (() => {
+  const dots: Vec3[] = [];
+  for (let lat = -87; lat <= 87; lat += STEP) {
+    for (let lon = -180; lon < 180; lon += STEP) {
+      if (isLand(lon + STEP / 2, lat)) dots.push(toVector(lon + STEP / 2, lat));
     }
   }
   return dots;
 })();
 
+function originVector(key: string): Vec3 | null {
+  const coords = ORIGIN_COORDS[key];
+  if (!coords) return null;
+  const lon = (coords[0] / MAP_WIDTH) * 360 - 180;
+  const lat = 90 - (coords[1] / MAP_HEIGHT) * 180;
+  return toVector(lon, lat);
+}
+
+function puddlePath(width: number, height: number): Path2D {
+  const min = Math.min(width, height);
+  const cx = width / 2;
+  const cy = height / 2;
+  const base = min * 0.435;
+  const sx = width / min;
+  const sy = height / min;
+  const path = new Path2D();
+  const steps = 180;
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * TAU;
+    const r =
+      base *
+      (1 +
+        0.06 * Math.sin(3 * t + 0.6) +
+        0.04 * Math.sin(5 * t + 2.2) +
+        0.025 * Math.cos(7 * t + 0.9) +
+        0.035 * Math.sin(2 * t - 1.1));
+    const x = cx + Math.cos(t) * r * sx;
+    const y = cy + Math.sin(t) * r * sy;
+    if (i === 0) path.moveTo(x, y);
+    else path.lineTo(x, y);
+  }
+  path.closePath();
+  return path;
+}
+
 export function OriginMap({ beans }: { beans: Bean[] }) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
   const origins = useMemo(() => {
-    const map = new Map<string, { key: string; name: string; count: number }>();
+    const map = new Map<string, Origin>();
     beans.forEach((bean) => {
       const key = countryKey(bean.country);
       if (!key) return;
@@ -31,41 +98,212 @@ export function OriginMap({ beans }: { beans: Bean[] }) {
     return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }, [beans]);
 
+  const pins = useMemo(
+    () =>
+      origins
+        .map((origin) => ({ ...origin, vector: originVector(origin.key) }))
+        .filter((origin): origin is Origin & { vector: Vec3 } => origin.vector !== null),
+    [origins],
+  );
+
   const label =
     origins.length === 0
-      ? '产地地图，还没有标记产地'
-      : `产地地图，共 ${origins.length} 个产地：${origins.map((origin) => origin.name).join('、')}`;
+      ? '产地地球，还没有标记产地'
+      : `产地地球，共 ${origins.length} 个产地：${origins.map((origin) => origin.name).join('、')}`;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let radius = 0;
+    let puddle: Path2D | null = null;
+    let angle = 0;
+    let dragging = false;
+    let lastX = 0;
+    let resumeAt = 0;
+    let raf = 0;
+    let running = false;
+    let visible = true;
+    let lastFrame = 0;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const project = (v: Vec3) => {
+      const ct = Math.cos(TILT);
+      const st = Math.sin(TILT);
+      const y1 = v.y * ct - v.z * st;
+      const z1 = v.y * st + v.z * ct;
+      const ca = Math.cos(angle);
+      const sa = Math.sin(angle);
+      const x2 = v.x * ca + z1 * sa;
+      const z2 = -v.x * sa + z1 * ca;
+      return {
+        x: width / 2 + radius * x2,
+        y: height / 2 - radius * y1,
+        z: z2,
+      };
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      if (!puddle) return;
+
+      const min = Math.min(width, height);
+
+      ctx.save();
+      ctx.fillStyle = '#9d96ff';
+      ctx.fill(puddle);
+      ctx.clip(puddle);
+
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, radius, 0, TAU);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      for (const dot of LAND_DOTS) {
+        const p = project(dot);
+        if (p.z <= 0) continue;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 0.9 + p.z * 0.9, 0, TAU);
+        ctx.fillStyle = `rgba(255, 255, 255, ${(0.2 + p.z * 0.75).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      for (const pin of pins) {
+        const p = project(pin.vector);
+        if (p.z <= 0.02) continue;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, TAU);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.3, 0, TAU);
+        ctx.fillStyle = '#c936ae';
+        ctx.fill();
+      }
+
+      ctx.restore();
+
+      ctx.fillStyle = '#9d96ff';
+      ctx.beginPath();
+      ctx.arc(width * 0.08, height * 0.86, min * 0.028, 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(width * 0.035, height * 0.68, min * 0.014, 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(width * 0.93, height * 0.15, min * 0.012, 0, TAU);
+      ctx.fill();
+    };
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      radius = Math.min(width, height) / 2 - 16;
+      puddle = puddlePath(width, height);
+      draw();
+    };
+
+    const frame = (time: number) => {
+      if (!running) return;
+      raf = requestAnimationFrame(frame);
+      if (time - lastFrame < 32) return;
+      lastFrame = time;
+      if (!dragging && time > resumeAt) angle += 0.0045;
+      draw();
+    };
+
+    const start = () => {
+      if (running || reduced) return;
+      running = true;
+      lastFrame = 0;
+      raf = requestAnimationFrame(frame);
+    };
+
+    const stop = () => {
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    resize();
+    if (!reduced) start();
+
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !document.hidden) start();
+      else stop();
+    });
+    intersection.observe(canvas);
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else if (visible) start();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    const onDown = (event: PointerEvent) => {
+      dragging = true;
+      lastX = event.clientX;
+      canvas.setPointerCapture(event.pointerId);
+      stop();
+      draw();
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (!dragging) return;
+      const dx = event.clientX - lastX;
+      lastX = event.clientX;
+      angle += dx * 0.008;
+      draw();
+    };
+
+    const onUp = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      resumeAt = performance.now() + 1600;
+      if (canvas.hasPointerCapture(event.pointerId)) {
+        canvas.releasePointerCapture(event.pointerId);
+      }
+      start();
+    };
+
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointercancel', onUp);
+
+    return () => {
+      stop();
+      observer.disconnect();
+      intersection.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('pointerup', onUp);
+      canvas.removeEventListener('pointercancel', onUp);
+    };
+  }, [pins]);
 
   return (
     <div className="origin-map">
-      <svg
-        className="origin-map-svg"
-        viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
-        role="img"
-        aria-label={label}
-      >
-        <g className="origin-dots" aria-hidden="true">
-          {LAND_DOTS.map(([x, y], index) => (
-            <circle key={index} cx={x} cy={y} r={DOT_RADIUS} />
-          ))}
-        </g>
-        <g className="origin-belt" aria-hidden="true">
-          <line x1="0" y1="10.5" x2={MAP_WIDTH} y2="10.5" />
-          <line x1="0" y1="18.5" x2={MAP_WIDTH} y2="18.5" />
-        </g>
-        {origins.map((origin) => {
-          const coords = ORIGIN_COORDS[origin.key];
-          if (!coords) return null;
-          const [x, y] = coords;
-          return (
-            <g key={origin.key} className="origin-pin">
-              <circle className="origin-pin-halo" cx={x} cy={y} r="2.6" />
-              <circle className="origin-pin-core" cx={x} cy={y} r="1.1" />
-              <title>{`${origin.name} ${origin.count} 支豆子`}</title>
-            </g>
-          );
-        })}
-      </svg>
+      <div className="origin-globe-wrap">
+        <canvas ref={canvasRef} className="origin-globe" role="img" aria-label={label} />
+      </div>
 
       <div className="origin-map-legend">
         {origins.length === 0 ? (

@@ -156,7 +156,7 @@ export default function BeansPage() {
       <SpendPanel beans={data.beans} />
 
       {data.beans.length > 0 ? (
-        <section className="card map-panel">
+        <section className="map-panel">
           <div className="panel-head">
             <h2>产地地图</h2>
             <span className="panel-count">{originCount} 个产地</span>
