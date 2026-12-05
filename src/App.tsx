@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useStore } from './data/store';
 import { PageWaves } from './components/PageWaves';
+import { watchForUpdates } from './lib/updateCheck';
 import type { TabIconName } from './tabIcons';
 import BeansPage from './pages/BeansPage';
 import BeanFormPage from './pages/BeanFormPage';
@@ -70,6 +72,9 @@ function TabIcon({ name }: { name: TabIconName }) {
 export default function App() {
   const { loadError, saveError } = useStore();
   const { pathname } = useLocation();
+
+  useEffect(() => watchForUpdates(), []);
+
   const theme = pathname.startsWith('/records')
     ? 'records'
     : pathname.startsWith('/score')

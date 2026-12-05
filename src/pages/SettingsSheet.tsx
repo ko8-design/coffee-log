@@ -4,6 +4,7 @@ import { clearAiKey, loadAiKey, saveAiKey } from '../ai/recognize';
 import { useStore } from '../data/store';
 import { APP_VERSION, serializeData } from '../data/storage';
 import { formatBytes } from '../lib/photo';
+import { reloadWithLatest } from '../lib/updateCheck';
 
 export default function SettingsSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { data, importData, clearAll } = useStore();
@@ -117,6 +118,9 @@ export default function SettingsSheet({ open, onClose }: { open: boolean; onClos
       </div>
 
       <div className="settings-actions">
+        <button type="button" className="btn btn-ghost btn-block" onClick={reloadWithLatest}>
+          刷新到最新版本
+        </button>
         <button type="button" className="btn btn-ghost btn-block" onClick={download}>
           导出 JSON 备份
         </button>
