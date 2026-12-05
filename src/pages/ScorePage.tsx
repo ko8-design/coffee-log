@@ -305,7 +305,7 @@ export default function ScorePage() {
           }
         />
       ) : (
-        <div className="list">
+        <div className="score-stack">
           {rest.map(({ bean, summary }) => (
             <article
               className="card score-card is-vivid"

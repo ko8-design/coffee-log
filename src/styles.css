@@ -4115,3 +4115,25 @@ button {
     height: 64px;
   }
 }
+
+/* 评分页也收成一块面板 */
+.score-stack {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(42, 11, 36, 0.12);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.score-stack .score-card {
+  border: 0;
+  border-radius: 0;
+}
+
+.score-stack .score-card + .score-card {
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.score-stack .score-card:hover {
+  transform: none;
+}
