@@ -4076,29 +4076,383 @@ button {
   overflow-wrap: break-word;
 }
 
-/* 器具页：宽行面板 + 圆形图标 */
-.equip-stack {
+/* 器具页：五类各用一种排法 */
+
+.equip-section {
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.equip-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.equip-head h2 {
+  font-size: 18px;
+}
+
+.equip-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.equip-head .text-link {
+  margin-left: auto;
+}
+
+/* 磨豆机：色块 + 大圆特写 */
+.equip-feature,
+.equip-arch-block {
+  border-radius: 28px;
   border: 1px solid rgba(42, 11, 36, 0.12);
-  border-radius: 24px;
+  padding: 16px;
+}
+
+.equip-feature {
+  background: var(--peri);
+}
+
+.equip-feature .equip-count,
+.equip-arch-block .equip-count {
+  color: rgba(42, 11, 36, 0.62);
+}
+
+.equip-feature .text-link,
+.equip-arch-block .text-link {
+  color: var(--ink);
+  border-bottom-color: rgba(42, 11, 36, 0.4);
+}
+
+.equip-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.equip-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.equip-feature-item + .equip-feature-item {
+  border-top: 1px solid rgba(42, 11, 36, 0.18);
+  padding-top: 14px;
+}
+
+.equip-feature-photo {
+  flex: none;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
   overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.8);
   background: #ffffff;
 }
 
-.equip-item {
+.equip-feature-photo .equip-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equip-feature-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.equip-feature-name {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.equip-feature-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(42, 11, 36, 0.7);
+}
+
+.equip-feature-foot {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 12px 14px;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
 }
 
-.equip-item + .equip-item {
-  border-top: 1px solid rgba(42, 11, 36, 0.12);
+.equip-kicker {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(42, 11, 36, 0.16);
+  font-size: 10.5px;
+  font-weight: 700;
 }
 
-.equip-stack .equip-icon {
+/* 壶：柠檬绿底上的拱形卡 */
+.equip-arch-block {
+  background: var(--lime);
+}
+
+.equip-arch-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.equip-arch-row::-webkit-scrollbar {
+  display: none;
+}
+
+.equip-arch-item {
+  flex: 1 0 132px;
+  min-width: 132px;
+  padding: 8px 10px 12px;
+  border-radius: 999px 999px 20px 20px;
+  border: 1px solid rgba(42, 11, 36, 0.14);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.equip-arch-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.12;
+  border-radius: 999px 999px 14px 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.equip-arch-photo .equip-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equip-arch-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.equip-arch-meta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+/* 秤：暖黄胶囊条 */
+.equip-pill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.equip-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 11, 36, 0.12);
+  background: var(--sun);
+}
+
+.equip-pill-photo {
+  flex: none;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(42, 11, 36, 0.12);
+  background: #ffffff;
+}
+
+.equip-pill-photo .equip-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equip-pill-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.equip-pill-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(42, 11, 36, 0.68);
+  white-space: nowrap;
+}
+
+/* 滤杯：双列方卡 */
+.equip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.equip-grid-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px;
+  border-radius: 22px;
+  border: 1px solid rgba(42, 11, 36, 0.12);
+  background: #ffffff;
+  min-width: 0;
+}
+
+.equip-grid-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.equip-grid-photo .equip-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equip-grid-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.equip-grid-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.equip-grid-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.equip-grid > :only-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.equip-grid > :only-child .equip-grid-photo {
+  width: 104px;
+  flex: none;
+  aspect-ratio: 1;
+}
+
+.equip-grid > :only-child .equip-grid-body {
+  flex: 1;
+}
+
+/* 滤纸：收据式虚线行 */
+.equip-receipt-list {
+  border-top: 1px dashed rgba(42, 11, 36, 0.24);
+}
+
+.equip-receipt-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 2px;
+  border-bottom: 1px dashed rgba(42, 11, 36, 0.24);
+}
+
+.equip-receipt-photo {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(42, 11, 36, 0.12);
+  background: var(--surface-2);
+}
+
+.equip-receipt-photo .equip-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equip-receipt-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.equip-receipt-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.equip-receipt-meta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.equip-receipt-tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--orchid);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+/* 默认开关也换成五色 */
+.switch span {
+  background: rgba(42, 11, 36, 0.16);
+}
+
+.switch span::after {
+  background: #ffffff;
+}
+
+.switch input:checked + span {
+  background: var(--orchid);
 }
 
 @media (max-width: 360px) {
