@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { EmptyState, PageHeader } from '../components/ui';
+import { EquipIcon } from '../components/equipmentIcons';
 import { equipmentPhoto, Photo } from '../components/photos';
 import { useStore } from '../data/store';
 import { restDays, todayISO } from '../domain/format';
@@ -13,6 +14,14 @@ const LAYOUT: Record<EquipmentCategory, Layout> = {
   秤: 'pill',
   滤杯: 'grid',
   滤纸: 'receipt',
+};
+
+const TONE: Record<EquipmentCategory, string> = {
+  磨豆机: 'tone-peri',
+  壶: 'tone-lime',
+  秤: 'tone-sun',
+  滤杯: 'tone-orchid',
+  滤纸: 'tone-lav',
 };
 
 function nameOf(item: Equipment): string {
@@ -52,6 +61,9 @@ function DefaultSwitch({
 function EquipHead({ category, count }: { category: EquipmentCategory; count: number }) {
   return (
     <div className="equip-head">
+      <span className={`equip-head-icon ${TONE[category]}`} aria-hidden="true">
+        <EquipIcon category={category} />
+      </span>
       <h2>{category}</h2>
       <span className="equip-count">{count} 件</span>
       <Link
@@ -98,7 +110,12 @@ export default function EquipmentPage() {
             return (
               <section className="equip-section" key={category}>
                 <EquipHead category={category} count={0} />
-                <p className="muted group-empty">还没有{category}</p>
+                <div className="equip-empty">
+                  <span className={`equip-empty-icon ${TONE[category]}`} aria-hidden="true">
+                    <EquipIcon category={category} />
+                  </span>
+                  <span>还没有{category}</span>
+                </div>
               </section>
             );
           }
@@ -134,17 +151,19 @@ export default function EquipmentPage() {
             return (
               <section className="equip-arch-block" key={category}>
                 <EquipHead category={category} count={items.length} />
-                <div className="equip-arch-row">
+                <div className={items.length === 1 ? 'equip-arch-row is-single' : 'equip-arch-row'}>
                   {items.map((item) => (
                     <div className="equip-arch-item" key={item.id}>
                       <span className="equip-arch-photo">
                         <Photo src={equipmentPhoto(category)} alt={category} className="equip-photo" />
                       </span>
-                      <Link to={`/equipment/${item.id}/edit`} className="equip-arch-name">
-                        {nameOf(item)}
-                      </Link>
-                      <span className="equip-arch-meta">{ageOf(item, today)}</span>
-                      <DefaultSwitch item={item} onChange={setEquipmentDefault} />
+                      <div className="equip-arch-body">
+                        <Link to={`/equipment/${item.id}/edit`} className="equip-arch-name">
+                          {nameOf(item)}
+                        </Link>
+                        <span className="equip-arch-meta">{ageOf(item, today)}</span>
+                        <DefaultSwitch item={item} onChange={setEquipmentDefault} />
+                      </div>
                     </div>
                   ))}
                 </div>
