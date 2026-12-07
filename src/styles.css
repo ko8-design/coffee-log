@@ -389,158 +389,136 @@ button {
   line-height: 1.7;
 }
 
-/* ── 首页海报 ─────────────────────────── */
+/* ── 首页海报：卡通面孔 + 双语短句 ─────── */
 
 .home-hero {
   position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid rgba(26, 32, 40, 0.12);
-  box-shadow: var(--shadow-object);
-  background:
-    radial-gradient(120% 90% at 8% -8%, rgba(255, 255, 255, 0.9), transparent 55%),
-    linear-gradient(168deg, #f7f3ff 0%, #f1ebff 58%, #e9e1fd 100%);
-  display: grid;
-  grid-template-columns: 1.04fr 0.96fr;
-  grid-template-rows: 1fr auto;
-  padding: 20px 18px 14px;
-  gap: 4px 14px;
-  min-height: 330px;
-}
-
-.poster-left {
-  grid-column: 1;
-  grid-row: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
+  min-height: 344px;
+  padding: 18px 20px 14px;
+  border-radius: 40px 22px 36px 20px;
+  overflow: hidden;
+  background: var(--orchid);
+  color: #fff;
+  border: 1px solid rgba(42, 11, 36, 0.14);
 }
 
-.poster-brand {
-  justify-self: start;
-  align-self: start;
-  padding: 7px 13px;
-  border-radius: 10px;
-  background: rgba(109, 77, 255, 0.1);
-  border: 1px solid rgba(109, 77, 255, 0.28);
-  color: var(--iris-deep);
+.home-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-hero-brand {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.24em;
 }
 
-.poster-eyebrow {
-  margin-top: 16px;
+.home-hero-en {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.home-hero-title {
+  margin-top: 15px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: #fff;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-hero-line {
+  margin-top: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.home-hero-line em {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 12.5px;
-  color: var(--muted);
+  font-size: 10.5px;
   letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.66);
 }
 
-.poster-headline {
-  margin-top: 6px;
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  overflow-wrap: anywhere;
+.home-hero-art {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 132px;
+  margin: -4px 0 -2px;
+  pointer-events: none;
 }
 
-.poster-rule {
-  width: 34px;
-  height: 2px;
-  margin: 12px 0 0;
-  background: var(--iris);
-  opacity: 0.75;
+.mascot-eye {
+  fill: #fff;
 }
 
-.poster-copy {
-  margin-top: 10px;
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--muted);
+.mascot-pupil {
+  fill: var(--ink);
 }
 
-.poster-flavors {
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
+.mascot-mouth {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+
+.home-hero-foot {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-family: var(--font-display);
-  font-size: 11.5px;
-  letter-spacing: 0.3em;
-  color: var(--ink-soft);
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
 }
 
-.poster-cta {
-  justify-self: start;
-  margin-top: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 9px 15px;
+.home-hero-foot > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-hero-cta {
+  flex: none;
+  padding: 6px 13px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #8f74ff, var(--iris-deep));
-  color: #f4f7ff;
-  font-size: 12.5px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 11.5px;
   font-weight: 800;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 10px 22px -8px rgba(84, 51, 232, 0.55);
   transition: transform 0.15s ease;
 }
 
-.poster-cta:active {
+.home-hero-cta:active {
   transform: scale(0.94);
-}
-
-.poster-arch {
-  grid-column: 2;
-  grid-row: 1;
-  position: relative;
-  align-self: stretch;
-  border-radius: 999px 999px 12px 12px;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 80% at 30% 0%, rgba(109, 77, 255, 0.35), transparent 62%),
-    linear-gradient(160deg, #3a4256, #1c2230);
-  border: 1px solid rgba(26, 32, 40, 0.14);
-  box-shadow:
-    inset 0 0 0 4px rgba(255, 255, 255, 0.65),
-    0 14px 30px -16px rgba(26, 32, 40, 0.45);
-}
-
-.poster-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.poster-foot {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(26, 32, 40, 0.1);
-  font-family: var(--font-display);
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
 }
 
 /* ── HUD ─────────────────────────────── */
@@ -3057,7 +3035,6 @@ button {
 
 /* 卡片不再共用一套圆角：四个角各自成对，方向交替 */
 .home-hero {
-  border-radius: 40px 22px 36px 20px;
   margin-left: -10px;
   margin-right: 8px;
 }
@@ -3218,55 +3195,6 @@ button {
   --tint-berry-line: #857cf0;
   --tint-steel: #fac75a;
   --tint-steel-line: #e9b33f;
-}
-
-/* 首页海报：薰衣草底 */
-.home-hero {
-  background: var(--orchid);
-  color: #fff;
-  border-color: transparent;
-}
-
-.poster-brand {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-.poster-eyebrow,
-.poster-copy,
-.poster-foot {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.poster-headline {
-  color: #fff;
-}
-
-.poster-rule {
-  background: #fff;
-  opacity: 0.9;
-}
-
-.poster-flavors {
-  color: #fff;
-}
-
-.poster-cta {
-  background: #fff;
-  color: var(--ink);
-  border-color: rgba(255, 255, 255, 0.8);
-}
-
-.poster-arch {
-  border-color: rgba(255, 255, 255, 0.6);
-  box-shadow:
-    inset 0 0 0 4px rgba(255, 255, 255, 0.75),
-    0 18px 34px -16px rgba(42, 11, 36, 0.45);
-}
-
-.poster-foot {
-  border-top-color: rgba(255, 255, 255, 0.32);
 }
 
 /* HUD：四色平涂，数字统一墨色 */
@@ -3501,11 +3429,6 @@ button {
   border-bottom-color: rgba(255, 255, 255, 0.3);
 }
 
-/* 薰衣草面在薰衣草底上要有清楚的边 */
-.home-hero {
-  border-color: rgba(42, 11, 36, 0.14);
-}
-
 .hud-stat:nth-child(1) {
   background: #ffffff;
   border-color: rgba(42, 11, 36, 0.1);
@@ -3702,30 +3625,7 @@ button {
   margin-top: 2px;
 }
 
-/* ── 模板语言落地：双图、圆形、宽行、细线表 ── */
-
-/* 首页海报：两张拱形图并排，第二张下移 */
-.poster-arches {
-  grid-column: 2;
-  grid-row: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  align-self: stretch;
-  min-height: 0;
-}
-
-.poster-arches .poster-arch {
-  grid-column: auto;
-  grid-row: auto;
-  align-self: stretch;
-  min-height: 0;
-  border-radius: 999px 999px 14px 14px;
-}
-
-.poster-arch-second {
-  margin-top: 18px;
-}
+/* ── 模板语言落地：圆形、宽行、细线表 ── */
 
 /* HUD 改四个圆牌 */
 .hud-strip {
@@ -4535,14 +4435,6 @@ button {
 }
 
 @media (max-width: 360px) {
-  .poster-arches {
-    gap: 6px;
-  }
-
-  .poster-arch-second {
-    margin-top: 12px;
-  }
-
   .bean-row .bean-thumb {
     width: 64px;
     height: 64px;

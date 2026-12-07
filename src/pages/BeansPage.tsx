@@ -3,12 +3,11 @@ import { Link } from 'react-router-dom';
 import { EmptyState, PageHeader, Segmented, StatusBadge } from '../components/ui';
 import { CountryFlag, countryKey } from '../components/flags';
 import { OriginMap } from '../components/OriginMap';
-import { PHOTOS, Photo, beanPhoto } from '../components/photos';
+import { HomeMascot } from '../components/HomeMascot';
 import { BeanImage } from '../components/BeanImage';
 import { SpendPanel } from '../components/SpendPanel';
 import { useStore } from '../data/store';
 import { restDays, todayISO } from '../domain/format';
-import { sortRecordsNewestFirst } from '../domain/filters';
 import { BEAN_STATUSES, type BeanStatus } from '../domain/types';
 import SettingsSheet from './SettingsSheet';
 
@@ -39,23 +38,13 @@ export default function BeansPage() {
     [data.beans],
   );
 
-  const hero = useMemo(() => {
-    const bean = [...data.beans].sort((a, b) =>
-      (b.roastDate || '').localeCompare(a.roastDate || ''),
-    )[0];
-    const record = bean
-      ? sortRecordsNewestFirst(data.records.filter((item) => item.beanId === bean.id))[0]
-      : undefined;
-    return { bean, record };
-  }, [data.beans, data.records]);
+  const heroBean = useMemo(
+    () =>
+      [...data.beans].sort((a, b) => (b.roastDate || '').localeCompare(a.roastDate || ''))[0],
+    [data.beans],
+  );
 
-  const heroFlavors = (
-    hero.record && hero.record.flavorTags.length > 0
-      ? hero.record.flavorTags
-      : [hero.bean?.country, hero.bean?.process, hero.bean?.roastLevel].filter(
-          (value): value is string => Boolean(value),
-        )
-  ).slice(0, 4);
+  const heroMeta = [heroBean?.country, heroBean?.process].filter(Boolean).join(' · ');
 
   return (
     <div className="page">
@@ -75,62 +64,21 @@ export default function BeansPage() {
       />
 
       <section className="home-hero" aria-label="咖啡海报">
-        <div className="poster-left">
-          <span className="poster-brand">咖啡小计</span>
-          <p className="poster-eyebrow">Coffee &amp; Journal</p>
-          <h2 className="poster-headline">
-            {hero.bean ? hero.bean.name : '今天的豆子，慢慢喝'}
-          </h2>
-          <span className="poster-rule" aria-hidden="true" />
-          <p className="poster-copy">慢一点，让风味在光影里醒来。</p>
-          <ul className="poster-flavors">
-            {heroFlavors.length > 0 ? (
-              heroFlavors.map((tag) => <li key={tag}>{tag}</li>)
-            ) : (
-              <li>NO.391</li>
-            )}
-          </ul>
-          <Link to="/records/new" className="poster-cta">
+        <div className="home-hero-top">
+          <span className="home-hero-brand">咖啡小计</span>
+          <span className="home-hero-en">Coffee Journal</span>
+        </div>
+        <h2 className="home-hero-title">{heroBean ? heroBean.name : '今天喝一杯'}</h2>
+        <p className="home-hero-line">
+          慢一点，风味才醒。
+          <em>Slow down · Sip well</em>
+        </p>
+        <HomeMascot />
+        <footer className="home-hero-foot">
+          <span>{heroMeta || '还没有豆子'}</span>
+          <Link to="/records/new" className="home-hero-cta">
             记一杯 ↗
           </Link>
-        </div>
-        <div className="poster-arches">
-          <span className="poster-arch">
-            <Photo
-              src={
-                hero.bean && hero.bean.photo !== ''
-                  ? hero.bean.photo
-                  : hero.bean
-                    ? beanPhoto(hero.bean.roastLevel)
-                    : PHOTOS.bag
-              }
-              alt={hero.bean ? `${hero.bean.name} 的豆子照片` : '咖啡豆'}
-              className="poster-photo"
-              loading="eager"
-            />
-          </span>
-          <span className="poster-arch poster-arch-second">
-            <Photo
-              src={PHOTOS.heroBrew}
-              alt="手冲咖啡"
-              className="poster-photo"
-              loading="eager"
-            />
-          </span>
-        </div>
-        <footer className="poster-foot">
-          <span>
-            {[hero.bean?.country, hero.bean?.region].filter(Boolean).join(' · ') ||
-              'COFFEE JOURNAL'}
-          </span>
-          <span>
-            {[
-              hero.bean?.process,
-              hero.bean && hero.bean.altitudeM !== null ? `${hero.bean.altitudeM} M` : null,
-            ]
-              .filter(Boolean)
-              .join(' · ') || today}
-          </span>
         </footer>
       </section>
 

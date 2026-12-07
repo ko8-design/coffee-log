@@ -27,8 +27,6 @@ export function equipmentPhoto(category: EquipmentCategory): string {
 }
 
 export const PHOTOS = {
-  heroBrew: '/photos/hero-brew.jpg',
-  bag: '/photos/bag-kraft.jpg',
   origin: '/photos/origin-farm.jpg',
   cup: '/photos/cup-top.jpg',
   stillLife: '/photos/still-life.jpg',
