@@ -1,10 +1,24 @@
 import { Link } from 'react-router-dom';
-import { formatDate, formatScore, paramSummary } from '../domain/format';
+import { formatDate, formatScore } from '../domain/format';
 import { totalOf } from '../domain/scoring';
 import type { Bean, BrewRecord } from '../domain/types';
 
 const BUBBLE_PATH =
   'M72 0H328A72 72 0 0 1 400 72V118C400 172 388 214 366 240C356 214 342 196 310 184H72A72 72 0 0 1 0 112V72A72 72 0 0 1 72 0Z';
+
+function BubbleFace({ open }: { open: boolean }) {
+  return (
+    <svg className="bubble-face" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <circle cx="10.5" cy="12" r="2.7" />
+      <circle cx="21.5" cy="11" r="2.7" />
+      {open ? (
+        <path className="bubble-face-mouth is-open" d="M9.5 18.5c1.6 3.4 4.4 5 7.4 4.6 2-.3 3.5-1.6 4.4-3.4-4 .6-8 0-11.8-1.2Z" />
+      ) : (
+        <path className="bubble-face-mouth" d="M9.5 19c1.9 2.6 4.5 3.9 7.3 3.5 1.8-.3 3.2-1.4 4.1-3" />
+      )}
+    </svg>
+  );
+}
 
 export function TastingBubbles({
   items,
@@ -34,6 +48,7 @@ export function TastingBubbles({
             </svg>
             <div className="bubble-body">
               <div className="bubble-top">
+                <BubbleFace open={index % 2 === 1} />
                 <strong>{bean.name}</strong>
                 <span className="bubble-date">{formatDate(record.brewedAt)}</span>
               </div>
@@ -43,7 +58,6 @@ export function TastingBubbles({
                   {record.flavorTags.length > 0 ? record.flavorTags.slice(0, 2).join(' · ') : '—'}
                 </span>
               </div>
-              <span className="bubble-meta">{paramSummary(record)}</span>
             </div>
           </Link>
         );
