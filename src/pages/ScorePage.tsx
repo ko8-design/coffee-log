@@ -4,7 +4,7 @@ import { EmptyState, Field, MiniBars, PageHeader, TrendMark } from '../component
 import { CountryFlag } from '../components/flags';
 import { Score } from '../components/Score';
 import { BeanImage } from '../components/BeanImage';
-import { FeaturedDeck } from '../components/RecordDeck';
+import { TastingBubbles } from '../components/TastingBubbles';
 import { useStore } from '../data/store';
 import {
   ALTITUDE_BANDS,
@@ -19,7 +19,7 @@ import {
 import { formatDate, formatScore } from '../domain/format';
 import { summarizeBean } from '../domain/scoring';
 import { vividOf } from '../domain/vivid';
-import { ROAST_LEVELS, type BrewRecord } from '../domain/types';
+import { ROAST_LEVELS } from '../domain/types';
 
 const SORTS: ScoreSort[] = ['average', 'count', 'latest'];
 const SORT_LABELS: Record<ScoreSort, string> = {
@@ -47,20 +47,19 @@ export default function ScorePage() {
     [data.beans, data.records],
   );
 
-  const recordsByBean = useMemo(() => {
-    const map = new Map<string, BrewRecord[]>();
-    for (const record of sortRecordsNewestFirst(data.records)) {
-      const list = map.get(record.beanId);
-      if (list) list.push(record);
-      else map.set(record.beanId, [record]);
-    }
-    return map;
-  }, [data.records]);
+  const beanById = useMemo(() => new Map(data.beans.map((bean) => [bean.id, bean])), [data.beans]);
 
   const visible = useMemo(() => sortScoreRows(filterScoreRows(rows, filters), sort), [rows, filters, sort]);
 
-  const featured = visible[0];
-  const rest = visible.slice(1);
+  const recentTastings = useMemo(() => {
+    const shown = new Set(visible.map(({ bean }) => bean.id));
+    return sortRecordsNewestFirst(data.records.filter((record) => shown.has(record.beanId)))
+      .slice(0, 4)
+      .flatMap((record) => {
+        const bean = beanById.get(record.beanId);
+        return bean ? [{ record, bean }] : [];
+      });
+  }, [data.records, visible, beanById]);
 
   const moreActive = [
     filters.region,
@@ -78,14 +77,7 @@ export default function ScorePage() {
     <div className="page">
       <PageHeader title="评分" subtitle="按豆子比较六维和总分" />
 
-      {featured ? (
-        <section className="score-hero">
-          <FeaturedDeck
-            bean={featured.bean}
-            records={recordsByBean.get(featured.bean.id) ?? []}
-          />
-        </section>
-      ) : null}
+      <TastingBubbles items={recentTastings} />
 
       <section className="card filter-panel">
         <div className="form-grid filter-grid">
@@ -306,7 +298,7 @@ export default function ScorePage() {
         />
       ) : (
         <div className="score-stack">
-          {rest.map(({ bean, summary }) => (
+          {visible.map(({ bean, summary }) => (
             <article
               className="card score-card is-vivid"
               key={bean.id}
