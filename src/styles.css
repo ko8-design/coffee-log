@@ -152,7 +152,7 @@ button {
   z-index: 1;
   width: min(640px, 100%);
   margin: 0 auto;
-  padding: 18px 20px calc(96px + env(safe-area-inset-bottom));
+  padding: 18px 20px calc(122px + env(safe-area-inset-bottom));
 }
 
 .page {
@@ -2141,67 +2141,73 @@ button {
   text-align: center;
 }
 
-/* ── 底部标签栏 ───────────────────────── */
+/* ── 底部标签栏：弯曲悬浮条 ───────────── */
 
 .tabbar {
   position: fixed;
-  bottom: 0;
+  bottom: calc(8px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  width: min(640px, 100%);
+  width: min(520px, calc(100% - 18px));
+  height: 110px;
   z-index: 40;
   display: flex;
-  gap: 4px;
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  background: #ffffff;
-  border-top: 1px solid rgba(42, 11, 36, 0.08);
-  box-shadow: 0 -10px 28px -18px rgba(42, 11, 36, 0.18);
+  align-items: center;
+  padding: 0 14px;
 }
 
-.tabbar::before {
-  content: none;
+.tabbar-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tabbar-edge {
+  fill: none;
+  stroke: rgba(42, 11, 36, 0.13);
+  stroke-width: 81;
+  stroke-linecap: round;
+}
+
+.tabbar-fill {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 78;
+  stroke-linecap: round;
 }
 
 .tab {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 3px 4px 2px;
-  color: var(--faint);
+  gap: 3px;
+  padding: 0;
+  color: rgba(42, 11, 36, 0.5);
+  transform: translateY(var(--tab-lift, 0px));
   transition: color 0.15s ease;
 }
 
 .tab-icon-puck {
-  position: relative;
-  overflow: hidden;
-  width: 44px;
-  height: 30px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.35));
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 10px -6px rgba(26, 32, 40, 0.25);
-  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-/* 液态玻璃高光：上缘一道收窄的反光 */
-.tab-icon-puck::after {
-  content: '';
-  position: absolute;
-  inset: 1px 1px auto 1px;
-  height: 54%;
-  border-radius: 10px 10px 90% 90% / 10px 10px 100% 100%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
-  pointer-events: none;
+.tab-icon {
+  display: block;
 }
 
 .tab-label {
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .tab.active {
@@ -2209,11 +2215,8 @@ button {
 }
 
 .tab.active .tab-icon-puck {
-  background: linear-gradient(180deg, #8f74ff, var(--iris-deep));
-  color: #f4f7ff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 8px 18px -4px rgba(84, 51, 232, 0.55);
+  background: var(--orchid);
+  color: #ffffff;
 }
 
 .tab:active .tab-icon-puck {
@@ -2309,10 +2312,6 @@ button {
     backdrop-filter: blur(18px) saturate(1.5);
   }
 
-  .tabbar {
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-    backdrop-filter: blur(18px) saturate(1.6);
-  }
 }
 
 /* ── 宽屏 ─────────────────────────────── */

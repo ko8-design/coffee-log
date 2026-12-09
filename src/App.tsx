@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useStore } from './data/store';
 import { PageWaves } from './components/PageWaves';
@@ -20,6 +20,8 @@ const TABS: Array<{ to: string; label: string; icon: TabIconName }> = [
   { to: '/score', label: '评分', icon: 'star' },
   { to: '/equipment', label: '器具', icon: 'grinder' },
 ];
+
+const TAB_LIFT = [3, -9, -9, 3];
 
 function TabIcon({ name }: { name: TabIconName }) {
   return (
@@ -111,11 +113,16 @@ export default function App() {
       </main>
 
       <nav className="tabbar" aria-label="主导航">
-        {TABS.map((tab) => (
+        <svg className="tabbar-shape" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+          <path className="tabbar-edge" d="M44 62 Q200 28 356 62" />
+          <path className="tabbar-fill" d="M44 62 Q200 28 356 62" />
+        </svg>
+        {TABS.map((tab, index) => (
           <NavLink
             key={tab.to}
             to={tab.to}
             className={({ isActive }) => (isActive ? 'tab active' : 'tab')}
+            style={{ '--tab-lift': `${TAB_LIFT[index]}px` } as CSSProperties}
           >
             {() => (
               <>
