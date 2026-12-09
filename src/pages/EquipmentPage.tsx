@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { EmptyState, PageHeader } from '../components/ui';
 import { EquipIcon } from '../components/equipmentIcons';
-import { equipmentPhoto, Photo } from '../components/photos';
 import { useStore } from '../data/store';
 import { restDays, todayISO } from '../domain/format';
 import { EQUIPMENT_CATEGORIES, type Equipment, type EquipmentCategory } from '../domain/types';
@@ -128,7 +127,7 @@ export default function EquipmentPage() {
                   {items.map((item) => (
                     <div className="equip-feature-item" key={item.id}>
                       <span className="equip-feature-photo">
-                        <Photo src={equipmentPhoto(category)} alt={category} className="equip-photo" />
+                        <EquipIcon category={category} />
                       </span>
                       <div className="equip-feature-body">
                         <Link to={`/equipment/${item.id}/edit`} className="equip-feature-name">
@@ -155,7 +154,7 @@ export default function EquipmentPage() {
                   {items.map((item) => (
                     <div className="equip-arch-item" key={item.id}>
                       <span className="equip-arch-photo">
-                        <Photo src={equipmentPhoto(category)} alt={category} className="equip-photo" />
+                        <EquipIcon category={category} />
                       </span>
                       <div className="equip-arch-body">
                         <Link to={`/equipment/${item.id}/edit`} className="equip-arch-name">
@@ -179,7 +178,7 @@ export default function EquipmentPage() {
                   {items.map((item) => (
                     <div className="equip-pill" key={item.id}>
                       <span className="equip-pill-photo">
-                        <Photo src={equipmentPhoto(category)} alt={category} className="equip-photo" />
+                        <EquipIcon category={category} />
                       </span>
                       <Link to={`/equipment/${item.id}/edit`} className="equip-pill-name">
                         {nameOf(item)}
@@ -201,7 +200,7 @@ export default function EquipmentPage() {
                   {items.map((item) => (
                     <div className="equip-grid-card" key={item.id}>
                       <span className="equip-grid-photo">
-                        <Photo src={equipmentPhoto(category)} alt={category} className="equip-photo" />
+                        <EquipIcon category={category} />
                       </span>
                       <div className="equip-grid-body">
                         <Link to={`/equipment/${item.id}/edit`} className="equip-grid-name">
@@ -226,7 +225,7 @@ export default function EquipmentPage() {
                 {items.map((item) => (
                   <div className="equip-receipt-row" key={item.id}>
                     <span className="equip-receipt-photo">
-                      <Photo src={equipmentPhoto(category)} alt={category} className="equip-photo" />
+                      <EquipIcon category={category} />
                     </span>
                     <div className="equip-receipt-body">
                       <Link to={`/equipment/${item.id}/edit`} className="equip-receipt-name">

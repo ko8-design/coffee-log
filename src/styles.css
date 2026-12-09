@@ -1683,12 +1683,6 @@ button {
   box-shadow: 0 4px 10px rgba(26, 32, 40, 0.2), inset 0 0 0 1px rgba(26, 32, 40, 0.08);
 }
 
-.equip-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .equip-icon::after {
   content: '';
   position: absolute;
@@ -3497,6 +3491,78 @@ button {
   border-top: 1px solid rgba(42, 11, 36, 0.14);
 }
 
+.bean-stack.is-menu-open {
+  overflow: visible;
+}
+
+.bean-stack > .bean-row:first-child {
+  border-radius: 27px 27px 0 0;
+}
+
+.bean-stack > .bean-row:last-child {
+  border-radius: 0 0 27px 27px;
+}
+
+.bean-status {
+  position: relative;
+  flex: none;
+}
+
+.bean-status-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bean-status-caret {
+  font-size: 9px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.bean-status-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 108px;
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid rgba(42, 11, 36, 0.14);
+  background: #ffffff;
+}
+
+.bean-status-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bean-status-option.is-current {
+  background: var(--surface-2);
+}
+
+.bean-status-option:active {
+  background: rgba(42, 11, 36, 0.07);
+}
+
 .bean-row:nth-child(4n + 2) { background: var(--tint-aqua); }
 .bean-row:nth-child(4n + 3) { background: var(--tint-berry); }
 .bean-row:nth-child(4n + 4) { background: var(--tint-steel); }
@@ -3921,15 +3987,17 @@ button {
   width: 112px;
   height: 112px;
   border-radius: 50%;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
   border: 2px solid rgba(255, 255, 255, 0.8);
-  background: #ffffff;
+  background: rgba(157, 150, 255, 0.26);
 }
 
-.equip-feature-photo .equip-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.equip-feature-photo .equip-icon-svg {
+  width: 56px;
+  height: 56px;
 }
 
 .equip-feature-body {
@@ -4003,18 +4071,19 @@ button {
 }
 
 .equip-arch-photo {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   aspect-ratio: 1 / 1.12;
   border-radius: 999px 999px 14px 14px;
-  overflow: hidden;
-  background: var(--surface-2);
+  color: var(--ink);
+  background: rgba(190, 218, 98, 0.32);
 }
 
-.equip-arch-photo .equip-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.equip-arch-photo .equip-icon-svg {
+  width: 44px;
+  height: 44px;
 }
 
 .equip-arch-body {
@@ -4089,15 +4158,17 @@ button {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
   border: 1px solid rgba(42, 11, 36, 0.12);
   background: #ffffff;
 }
 
-.equip-pill-photo .equip-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.equip-pill-photo .equip-icon-svg {
+  width: 24px;
+  height: 24px;
 }
 
 .equip-pill-name {
@@ -4134,18 +4205,19 @@ button {
 }
 
 .equip-grid-photo {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 16px;
-  overflow: hidden;
-  background: var(--surface-2);
+  color: var(--ink);
+  background: rgba(201, 54, 174, 0.13);
 }
 
-.equip-grid-photo .equip-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.equip-grid-photo .equip-icon-svg {
+  width: 42px;
+  height: 42px;
 }
 
 .equip-grid-body {
@@ -4207,15 +4279,17 @@ button {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
   border: 1px solid rgba(42, 11, 36, 0.12);
-  background: var(--surface-2);
+  background: rgba(255, 234, 252, 0.9);
 }
 
-.equip-receipt-photo .equip-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.equip-receipt-photo .equip-icon-svg {
+  width: 20px;
+  height: 20px;
 }
 
 .equip-receipt-body {

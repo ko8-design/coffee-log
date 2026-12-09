@@ -219,10 +219,11 @@ function buildInitialState(args: {
   }
 
   const newest = sortRecordsNewestFirst(records);
+  const activeBeans = beans.filter((bean) => bean.status !== '已喝完');
   const requestedValid = requestedBeanId !== '' && beans.some((bean) => bean.id === requestedBeanId);
   const newestBeanId =
-    newest[0] && beans.some((bean) => bean.id === newest[0].beanId) ? newest[0].beanId : '';
-  const beanId = requestedValid ? requestedBeanId : newestBeanId || beans[0]?.id || '';
+    newest[0] && activeBeans.some((bean) => bean.id === newest[0].beanId) ? newest[0].beanId : '';
+  const beanId = requestedValid ? requestedBeanId : newestBeanId || activeBeans[0]?.id || '';
   const base: BrewFormState = { ...blankForm(beanId), ...equipmentDefaults(equipment) };
   if (!beanId) return base;
 
@@ -272,6 +273,9 @@ export default function BrewFormPage() {
   }
 
   const bean = data.beans.find((item) => item.id === form.beanId);
+  const selectableBeans = data.beans.filter(
+    (item) => item.status !== '已喝完' || item.id === form.beanId,
+  );
   const poursTotal = form.pours.reduce((sum, pour) => sum + (Number(pour.waterMl) || 0), 0);
   const previewPours = form.pours
     .map((pour) => ({ waterMl: Number(pour.waterMl) || 0, atSec: Number(pour.atSec) || 0 }))
@@ -487,6 +491,14 @@ export default function BrewFormPage() {
           </Link>
           ，再记录冲煮。
         </Notice>
+      ) : selectableBeans.length === 0 ? (
+        <Notice>
+          豆子都已标为喝完。先
+          <Link className="text-link" to="/beans/new">
+            新增一支
+          </Link>
+          ，再记录冲煮。
+        </Notice>
       ) : null}
 
       {mode === 'new' ? (
@@ -522,7 +534,7 @@ export default function BrewFormPage() {
                   onChange={(event) => changeBean(event.target.value)}
                 >
                   <option value="">选择豆子</option>
-                  {data.beans.map((item) => (
+                  {selectableBeans.map((item) => (
                     <option key={item.id} value={item.id}>
                       {item.name}
                       {item.roaster ? `，${item.roaster}` : ''}

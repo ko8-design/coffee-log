@@ -1,5 +1,5 @@
 import type { BeanStatus, RoastLevel, Scores } from '../domain/types';
-import { beanPhoto } from '../components/photos';
+import { beanPhoto, photoUrl } from '../components/photos';
 import { countryEmoji } from '../components/flags';
 import { LAND, MAP_WIDTH, ORIGIN_COORDS } from '../components/world';
 import { countryKey } from '../components/flags';
@@ -321,7 +321,7 @@ export async function drawPoster(canvas: HTMLCanvasElement, payload: PosterPaylo
   if (!ctx) return;
 
   const [artImage, beanImage] = await Promise.all([
-    loadPhoto(payload.bean.photo || '/photos/poster-art.jpg'),
+    loadPhoto(payload.bean.photo || photoUrl('poster-art.jpg')),
     loadPhoto(beanPhoto(payload.bean.roastLevel)),
   ]);
   const hero = artImage ?? beanImage;

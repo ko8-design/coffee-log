@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { EmptyState, PageHeader, Segmented, StatusBadge } from '../components/ui';
+import { EmptyState, PageHeader, Segmented, StatusBadge, StatusDot } from '../components/ui';
 import { CountryFlag, countryKey } from '../components/flags';
 import { OriginMap } from '../components/OriginMap';
 import { HomeMascot } from '../components/HomeMascot';
@@ -8,7 +8,7 @@ import { BeanImage } from '../components/BeanImage';
 import { SpendPanel } from '../components/SpendPanel';
 import { useStore } from '../data/store';
 import { restDays, todayISO } from '../domain/format';
-import { BEAN_STATUSES, type BeanStatus } from '../domain/types';
+import { BEAN_STATUSES, type Bean, type BeanStatus } from '../domain/types';
 import SettingsSheet from './SettingsSheet';
 
 type StatusFilter = '全部' | BeanStatus;
@@ -17,10 +17,24 @@ const STATUS_ORDER: Record<BeanStatus, number> = { 养豆中: 0, 最佳赏味: 1
 const STATUS_FILTERS = ['全部', ...BEAN_STATUSES] as const;
 
 export default function BeansPage() {
-  const { data } = useStore();
+  const { data, updateBean } = useStore();
   const [status, setStatus] = useState<StatusFilter>('全部');
+  const [statusMenu, setStatusMenu] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const today = todayISO();
+
+  useEffect(() => {
+    if (statusMenu === null) return;
+    const close = () => setStatusMenu(null);
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, [statusMenu]);
+
+  const changeStatus = (bean: Bean, next: BeanStatus) => {
+    const { id, createdAt, updatedAt, ...input } = bean;
+    updateBean(id, { ...input, status: next });
+    setStatusMenu(null);
+  };
 
   const beans = useMemo(
     () =>
@@ -135,7 +149,7 @@ export default function BeansPage() {
           }
         />
       ) : (
-        <div className="bean-stack">
+        <div className={`bean-stack${statusMenu !== null ? ' is-menu-open' : ''}`}>
           {beans.map((bean) => {
             const days = restDays(bean.roastDate, today);
             return (
@@ -151,7 +165,45 @@ export default function BeansPage() {
                       <h2>{bean.name}</h2>
                       <p className="muted">{bean.roaster || '未填写烘焙商'}</p>
                     </div>
-                    <StatusBadge status={bean.status} />
+                    <div className="bean-status">
+                      <button
+                        type="button"
+                        className="bean-status-toggle"
+                        aria-haspopup="listbox"
+                        aria-expanded={statusMenu === bean.id}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                          setStatusMenu(statusMenu === bean.id ? null : bean.id);
+                        }}
+                      >
+                        <StatusBadge status={bean.status} />
+                        <span className="bean-status-caret" aria-hidden="true">
+                          ▾
+                        </span>
+                      </button>
+                      {statusMenu === bean.id ? (
+                        <div className="bean-status-menu" role="listbox" aria-label="选择豆子状态">
+                          {BEAN_STATUSES.map((option) => (
+                            <button
+                              key={option}
+                              type="button"
+                              role="option"
+                              aria-selected={option === bean.status}
+                              className={`bean-status-option${option === bean.status ? ' is-current' : ''}`}
+                              onClick={(event) => {
+                                event.preventDefault();
+                                event.stopPropagation();
+                                changeStatus(bean, option);
+                              }}
+                            >
+                              <StatusDot status={option} />
+                              {option}
+                            </button>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
 
                   <p className="bean-origin">

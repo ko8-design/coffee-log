@@ -1,4 +1,10 @@
-import type { EquipmentCategory, RoastLevel } from '../domain/types';
+import type { RoastLevel } from '../domain/types';
+
+const BASE = import.meta.env.BASE_URL;
+
+export function photoUrl(file: string): string {
+  return `${BASE}photos/${file}`;
+}
 
 const BEAN_TONE: Record<RoastLevel, 'light' | 'medium' | 'dark'> = {
   极浅: 'light',
@@ -11,25 +17,13 @@ const BEAN_TONE: Record<RoastLevel, 'light' | 'medium' | 'dark'> = {
 
 export function beanPhoto(roastLevel: RoastLevel): string {
   const tone = BEAN_TONE[roastLevel] ?? 'medium';
-  return `/photos/beans-${tone}.jpg`;
-}
-
-const EQUIPMENT_PHOTO: Record<EquipmentCategory, string> = {
-  磨豆机: '/photos/gear-grinder.jpg',
-  壶: '/photos/gear-kettle.jpg',
-  秤: '/photos/gear-scale.jpg',
-  滤杯: '/photos/gear-dripper.jpg',
-  滤纸: '/photos/cup-top.jpg',
-};
-
-export function equipmentPhoto(category: EquipmentCategory): string {
-  return EQUIPMENT_PHOTO[category];
+  return photoUrl(`beans-${tone}.jpg`);
 }
 
 export const PHOTOS = {
-  origin: '/photos/origin-farm.jpg',
-  cup: '/photos/cup-top.jpg',
-  stillLife: '/photos/still-life.jpg',
+  origin: photoUrl('origin-farm.jpg'),
+  cup: photoUrl('cup-top.jpg'),
+  stillLife: photoUrl('still-life.jpg'),
 } as const;
 
 export function Photo({
