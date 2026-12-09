@@ -2154,7 +2154,7 @@ button {
   z-index: 40;
   display: flex;
   align-items: center;
-  padding: 0 14px;
+  padding: 0 22px;
 }
 
 .tabbar-shape {
@@ -2189,21 +2189,26 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 0;
+  justify-content: center;
+  gap: 1px;
+  margin: 0 3px;
+  padding: 3px 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 19px;
   color: rgba(42, 11, 36, 0.5);
   -webkit-tap-highlight-color: transparent;
   transform: translateY(var(--tab-lift, 0px));
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, background 0.18s ease, border-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .tab-icon-puck {
   width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  height: 30px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
-  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  transition: transform 0.18s ease;
 }
 
 .tab-icon {
@@ -2217,16 +2222,16 @@ button {
 }
 
 .tab.active {
-  color: var(--ink);
-}
-
-.tab.active .tab-icon-puck {
-  background: var(--orchid);
   color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.52);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, #d165c0 0%, var(--orchid) 52%, #ad2a95 100%);
+  transform: translateY(calc(var(--tab-lift, 0px) - 2px));
 }
 
-.tab:active .tab-icon-puck {
-  transform: scale(0.9);
+.tab:active {
+  transform: translateY(calc(var(--tab-lift, 0px) - 0.5px)) scale(0.97);
 }
 
 /* ── 动效 ─────────────────────────────── */
