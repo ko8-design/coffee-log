@@ -114,9 +114,14 @@ export default function App() {
 
       <nav className="tabbar" aria-label="主导航">
         <svg className="tabbar-shape" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
-          <path className="tabbar-edge" d="M44 62 Q200 28 356 62" />
-          <path className="tabbar-fill" d="M44 62 Q200 28 356 62" />
+          <defs>
+            <clipPath id="tabbar-clip" clipPathUnits="objectBoundingBox">
+              <path d="M0.11 0.918A0.0975 0.3545 0 0 1 0.11 0.209Q0.5 -0.1 0.89 0.209A0.0975 0.3545 0 0 1 0.89 0.918Q0.5 0.609 0.11 0.918Z" />
+            </clipPath>
+          </defs>
+          <path className="tabbar-outline" d="M44 101A39 39 0 0 1 44 23Q200 -11 356 23A39 39 0 0 1 356 101Q200 67 44 101Z" />
         </svg>
+        <span className="tabbar-glass" aria-hidden="true" />
         {TABS.map((tab, index) => (
           <NavLink
             key={tab.to}
