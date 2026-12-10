@@ -1,5 +1,7 @@
 import { useEffect, type CSSProperties } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { useTabbarBend, TabbarBendDefs } from './components/TabbarBend';
+import { TABBAR_PATH } from './navShape';
 import { useStore } from './data/store';
 import { PageWaves } from './components/PageWaves';
 import { watchForUpdates } from './lib/updateCheck';
@@ -74,6 +76,7 @@ function TabIcon({ name }: { name: TabIconName }) {
 export default function App() {
   const { loadError, saveError } = useStore();
   const { pathname } = useLocation();
+  const bend = useTabbarBend();
 
   useEffect(() => watchForUpdates(), []);
 
@@ -112,14 +115,39 @@ export default function App() {
         </Routes>
       </main>
 
-      <nav className="tabbar" aria-label="主导航">
+      <nav className={bend ? 'tabbar has-bend' : 'tabbar'} aria-label="主导航">
+        {bend ? <TabbarBendDefs bend={bend} /> : null}
         <svg className="tabbar-shape" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <clipPath id="tabbar-clip" clipPathUnits="objectBoundingBox">
               <path d="M0.11 0.918A0.0975 0.3545 0 0 1 0.11 0.209Q0.5 -0.1 0.89 0.209A0.0975 0.3545 0 0 1 0.89 0.918Q0.5 0.609 0.11 0.918Z" />
             </clipPath>
+            <clipPath id="tabbar-inside" clipPathUnits="userSpaceOnUse">
+              <path d={TABBAR_PATH} />
+            </clipPath>
+            <linearGradient id="tabbar-rim" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="370" y2="118">
+              <stop offset="0" stopColor="#ffffff" stopOpacity="0.9" />
+              <stop offset="0.34" stopColor="#ffffff" stopOpacity="0.22" />
+              <stop offset="0.56" stopColor="#ffffff" stopOpacity="0.1" />
+              <stop offset="0.78" stopColor="#ffffff" stopOpacity="0.3" />
+              <stop offset="1" stopColor="#ffffff" stopOpacity="0.62" />
+            </linearGradient>
+            <filter id="tabbar-glow" x="-20%" y="-60%" width="140%" height="220%">
+              <feGaussianBlur stdDeviation="2.2" />
+            </filter>
           </defs>
-          <path className="tabbar-outline" d="M44 101A39 39 0 0 1 44 23Q200 -11 356 23A39 39 0 0 1 356 101Q200 67 44 101Z" />
+          <g clipPath="url(#tabbar-inside)">
+            <path
+              d={TABBAR_PATH}
+              fill="none"
+              stroke="url(#tabbar-rim)"
+              strokeWidth="6"
+              filter="url(#tabbar-glow)"
+              opacity="0.55"
+            />
+          </g>
+          <path className="tabbar-rim" d={TABBAR_PATH} />
+          <path className="tabbar-outline" d={TABBAR_PATH} />
         </svg>
         <span className="tabbar-glass" aria-hidden="true" />
         {TABS.map((tab, index) => (
