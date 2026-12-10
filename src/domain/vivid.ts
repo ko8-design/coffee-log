@@ -4,10 +4,10 @@ export interface VividTone {
 }
 
 export const VIVID_TONES: VividTone[] = [
-  { name: 'orchid', bg: '#c936ae' },
-  { name: 'periwinkle', bg: '#6e63d6' },
-  { name: 'lime', bg: '#7e9c25' },
-  { name: 'sun', bg: '#b47c12' },
+  { name: 'orchid', bg: '#cf3897' },
+  { name: 'periwinkle', bg: '#5151cd' },
+  { name: 'lime', bg: '#5c7c2f' },
+  { name: 'sun', bg: '#ab6400' },
 ];
 
 function hash(text: string): number {

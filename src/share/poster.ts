@@ -8,18 +8,18 @@ export const POSTER_WIDTH = 1080;
 export const POSTER_HEIGHT = 1440;
 
 const C = {
-  paper: '#eef1f6',
-  surface: '#fcfdfe',
-  ink: '#1a1f26',
-  inkSoft: '#2a323c',
-  muted: '#6e7a87',
-  hairline: '#ccd3da',
-  hairlineSoft: 'rgba(180, 190, 200, 0.7)',
-  accent: '#6d4dff',
-  peak: '#0b7a70',
-  resting: '#46648c',
-  done: '#5f6b78',
-  tealDeep: '#0b7a70',
+  paper: '#fdf7fd',
+  surface: '#fefcff',
+  ink: '#211f26',
+  inkSoft: '#53195d',
+  muted: '#65636d',
+  hairline: '#dbd8e0',
+  hairlineSoft: 'rgba(208, 205, 215, 0.7)',
+  accent: '#cf3897',
+  peak: '#5c7c2f',
+  resting: '#6550b9',
+  done: '#8e8c99',
+  tealDeep: '#5c7c2f',
 };
 
 function fillBox(ctx: Ctx, x: number, y: number, w: number, h: number, color: string) {
@@ -218,9 +218,9 @@ function rule(ctx: Ctx, y: number) {
 
 function gradBar(ctx: Ctx, x: number, y: number, w: number, h: number) {
   const gradient = ctx.createLinearGradient(x, y, x + w, y);
-  gradient.addColorStop(0, '#6d4dff');
-  gradient.addColorStop(0.55, '#14b8a6');
-  gradient.addColorStop(1, '#e01a6a');
+  gradient.addColorStop(0, '#dd93c2');
+  gradient.addColorStop(0.55, '#cf3897');
+  gradient.addColorStop(1, '#c2298a');
   ctx.fillStyle = gradient;
   ctx.beginPath();
   ctx.roundRect(x, y, Math.max(w, 8), h, h / 2);
@@ -360,8 +360,8 @@ export async function drawPoster(canvas: HTMLCanvasElement, payload: PosterPaylo
     halftoneCluster(ctx, RIGHT - 118, photoTop + 18, 'rgba(236, 240, 255, 0.9)');
   } else {
     const fallback = ctx.createLinearGradient(MARGIN, photoTop, RIGHT, photoTop + photoH);
-    fallback.addColorStop(0, '#6d4dff');
-    fallback.addColorStop(1, '#0b7a70');
+    fallback.addColorStop(0, '#dd93c2');
+    fallback.addColorStop(1, '#c2298a');
     ctx.fillStyle = fallback;
     ctx.fillRect(MARGIN, photoTop, CONTENT_W, photoH);
   }

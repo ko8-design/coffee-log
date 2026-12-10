@@ -157,7 +157,7 @@ export function OriginMap({ beans }: { beans: Bean[] }) {
       const min = Math.min(width, height);
 
       ctx.save();
-      ctx.fillStyle = '#9d96ff';
+      ctx.fillStyle = '#9b9ef0';
       ctx.fill(puddle);
       ctx.clip(puddle);
 
@@ -231,14 +231,14 @@ export function OriginMap({ beans }: { beans: Bean[] }) {
         } else {
           ctx.beginPath();
           ctx.arc(px, py, r * 0.55, 0, TAU);
-          ctx.fillStyle = '#c936ae';
+          ctx.fillStyle = '#cf3897';
           ctx.fill();
         }
       }
 
       ctx.restore();
 
-      ctx.fillStyle = '#9d96ff';
+      ctx.fillStyle = '#9b9ef0';
       ctx.beginPath();
       ctx.arc(width * 0.08, height * 0.86, min * 0.028, 0, TAU);
       ctx.fill();
