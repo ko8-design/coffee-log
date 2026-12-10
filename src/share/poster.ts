@@ -8,18 +8,18 @@ export const POSTER_WIDTH = 1080;
 export const POSTER_HEIGHT = 1440;
 
 const C = {
-  paper: '#fdf7fd',
-  surface: '#fefcff',
-  ink: '#211f26',
-  inkSoft: '#53195d',
-  muted: '#65636d',
-  hairline: '#dbd8e0',
-  hairlineSoft: 'rgba(208, 205, 215, 0.7)',
-  accent: '#cf3897',
-  peak: '#5c7c2f',
-  resting: '#6550b9',
-  done: '#8e8c99',
-  tealDeep: '#5c7c2f',
+  paper: '#181118',
+  surface: '#231722',
+  ink: '#eeeef0',
+  inkSoft: '#f4d4f4',
+  muted: '#b5b2bc',
+  hairline: '#3c393f',
+  hairlineSoft: 'rgba(73, 71, 78, 0.8)',
+  accent: '#d6409f',
+  peak: '#bde56c',
+  resting: '#baa7ff',
+  done: '#b5b2bc',
+  tealDeep: '#29371d',
 };
 
 function fillBox(ctx: Ctx, x: number, y: number, w: number, h: number, color: string) {
@@ -218,9 +218,9 @@ function rule(ctx: Ctx, y: number) {
 
 function gradBar(ctx: Ctx, x: number, y: number, w: number, h: number) {
   const gradient = ctx.createLinearGradient(x, y, x + w, y);
-  gradient.addColorStop(0, '#dd93c2');
-  gradient.addColorStop(0.55, '#cf3897');
-  gradient.addColorStop(1, '#c2298a');
+  gradient.addColorStop(0, '#a84885');
+  gradient.addColorStop(0.55, '#d6409f');
+  gradient.addColorStop(1, '#ff8dcc');
   ctx.fillStyle = gradient;
   ctx.beginPath();
   ctx.roundRect(x, y, Math.max(w, 8), h, h / 2);
@@ -251,7 +251,7 @@ function dotMap(ctx: Ctx, x: number, y: number, w: number, h: number, country: s
   ctx.beginPath();
   ctx.rect(offsetX - 2, offsetY - 2, mapW + 4, mapH + 4);
   ctx.clip();
-  ctx.fillStyle = 'rgba(26, 32, 40, 0.42)';
+  ctx.fillStyle = 'rgba(238, 238, 240, 0.38)';
   for (const [lx, ly, lw, lh] of LAND) {
     const top = Math.max(ly, cropTop);
     const bottom = Math.min(ly + lh, cropTop + cropRows);
@@ -283,7 +283,7 @@ function dotMap(ctx: Ctx, x: number, y: number, w: number, h: number, country: s
     const [px, py] = coords;
     const cx = offsetX + px * scale;
     const cy = offsetY + (py - cropTop) * scale;
-    ctx.strokeStyle = 'rgba(109, 77, 255, 0.5)';
+    ctx.strokeStyle = 'rgba(255, 141, 204, 0.55)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.arc(cx, cy, scale * 2.4, 0, Math.PI * 2);
@@ -304,11 +304,11 @@ function grainPattern(ctx: Ctx): CanvasPattern | null {
   if (!tileCtx) return null;
   const imageData = tileCtx.createImageData(120, 120);
   for (let i = 0; i < imageData.data.length; i += 4) {
-    const value = 120 + Math.random() * 40;
+    const value = 92 + Math.random() * 26;
     imageData.data[i] = value;
     imageData.data[i + 1] = value - 6;
     imageData.data[i + 2] = value - 14;
-    imageData.data[i + 3] = Math.random() * 26;
+    imageData.data[i + 3] = Math.random() * 16;
   }
   tileCtx.putImageData(imageData, 0, 0);
   return ctx.createPattern(tile, 'repeat');
@@ -357,11 +357,11 @@ export async function drawPoster(canvas: HTMLCanvasElement, payload: PosterPaylo
     ctx.clip();
     drawCover(ctx, hero, MARGIN, photoTop, CONTENT_W, photoH);
     ctx.restore();
-    halftoneCluster(ctx, RIGHT - 118, photoTop + 18, 'rgba(236, 240, 255, 0.9)');
+    halftoneCluster(ctx, RIGHT - 118, photoTop + 18, 'rgba(255, 255, 255, 0.82)');
   } else {
     const fallback = ctx.createLinearGradient(MARGIN, photoTop, RIGHT, photoTop + photoH);
-    fallback.addColorStop(0, '#dd93c2');
-    fallback.addColorStop(1, '#c2298a');
+    fallback.addColorStop(0, '#a84885');
+    fallback.addColorStop(1, '#ff8dcc');
     ctx.fillStyle = fallback;
     ctx.fillRect(MARGIN, photoTop, CONTENT_W, photoH);
   }
