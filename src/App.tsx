@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useTabbarBend, TabbarBendDefs } from './components/TabbarBend';
+import { useLiquidPanels } from './components/LiquidPanels';
 import { TABBAR_PATH } from './navShape';
 import { useStore } from './data/store';
 import { PageWaves } from './components/PageWaves';
@@ -77,6 +78,7 @@ export default function App() {
   const { loadError, saveError } = useStore();
   const { pathname } = useLocation();
   const bend = useTabbarBend();
+  useLiquidPanels(pathname);
 
   useEffect(() => watchForUpdates(), []);
 
